@@ -5319,7 +5319,7 @@
                         "type": "array"
                     },
                     "widget_types": {
-                        "description": "The widget types to filter on.\nOne or multiple values from <code>occupancy</code>, <code>helix</code>, <code>conversion</code>, <code>queue</code>, <code>deviceAlerts</code>.\n\nDefaults to all widget types.",
+                        "description": "The widget types to filter on.\nOne or multiple values from <code>occupancy</code>, <code>helix</code>, <code>conversion</code>, <code>queue</code>, <code>deviceAlerts</code>, <code>lpr</code>.\n\nDefaults to all widget types.",
                         "items": {
                             "$ref": "#/components/schemas/WidgetType"
                         },
@@ -9206,6 +9206,234 @@
                 "title": "InviteeResponseV2",
                 "type": "object"
             },
+            "LPRData": {
+                "additionalProperties": false,
+                "properties": {
+                    "dwell": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPRDwellData"
+                            }
+                        ],
+                        "description": "LPR zone dwell times over time, in total and per zone. Only present if enabled on the widget.",
+                        "title": "Dwell"
+                    },
+                    "entry_exit": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPREntryExitData"
+                            }
+                        ],
+                        "description": "LPR zone entry and exit counts over time, in total and per zone. Only present if enabled on the widget.",
+                        "title": "Entry Exit"
+                    },
+                    "occupancy": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPROccupancyData"
+                            }
+                        ],
+                        "description": "LPR zone occupancy over time, in total and per zone. Only present if enabled on the widget.",
+                        "title": "Occupancy"
+                    }
+                },
+                "title": "LPRData",
+                "type": "object"
+            },
+            "LPRDwellBucket": {
+                "additionalProperties": false,
+                "properties": {
+                    "max_ms": {
+                        "default": 0,
+                        "description": "Maximum dwell time in milliseconds for the time bucket.",
+                        "title": "Max Ms",
+                        "type": "number"
+                    },
+                    "p50_ms": {
+                        "default": 0,
+                        "description": "Median dwell time in milliseconds for the time bucket.",
+                        "title": "P50 Ms",
+                        "type": "number"
+                    }
+                },
+                "title": "LPRDwellBucket",
+                "type": "object"
+            },
+            "LPRDwellData": {
+                "additionalProperties": false,
+                "properties": {
+                    "data": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPRDwellBucket"
+                        },
+                        "description": "A map of RFC 3339 timestamps to LPR dwell values for that time bucket.",
+                        "title": "Data",
+                        "type": "object"
+                    },
+                    "data_by_zone": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPRDwellTrendSeries"
+                        },
+                        "description": "A map of LPR zone IDs to that zone's <code>summary</code> and <code>data</code>.",
+                        "title": "Data By Zone",
+                        "type": "object"
+                    },
+                    "summary": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPRDwellSummary"
+                            }
+                        ],
+                        "description": "LPR dwell summary over the requested time range.",
+                        "title": "Summary"
+                    }
+                },
+                "title": "LPRDwellData",
+                "type": "object"
+            },
+            "LPRDwellSummary": {
+                "additionalProperties": false,
+                "properties": {
+                    "current_max_dwell_ms": {
+                        "default": 0,
+                        "description": "Maximum dwell time in milliseconds over the requested time range.",
+                        "title": "Current Max Dwell Ms",
+                        "type": "number"
+                    },
+                    "current_p50_dwell_ms": {
+                        "default": 0,
+                        "description": "Median dwell time in milliseconds over the requested time range.",
+                        "title": "Current P50 Dwell Ms",
+                        "type": "number"
+                    }
+                },
+                "title": "LPRDwellSummary",
+                "type": "object"
+            },
+            "LPRDwellTrendSeries": {
+                "additionalProperties": false,
+                "properties": {
+                    "data": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPRDwellBucket"
+                        },
+                        "description": "A map of RFC 3339 timestamps to LPR dwell values for that time bucket.",
+                        "title": "Data",
+                        "type": "object"
+                    },
+                    "summary": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPRDwellSummary"
+                            }
+                        ],
+                        "description": "LPR dwell summary over the requested time range.",
+                        "title": "Summary"
+                    }
+                },
+                "title": "LPRDwellTrendSeries",
+                "type": "object"
+            },
+            "LPREntryExitBucket": {
+                "additionalProperties": false,
+                "properties": {
+                    "entry_count": {
+                        "default": 0,
+                        "description": "Number of vehicles that entered in the time bucket.",
+                        "title": "Entry Count",
+                        "type": "integer"
+                    },
+                    "exit_count": {
+                        "default": 0,
+                        "description": "Number of vehicles that exited in the time bucket.",
+                        "title": "Exit Count",
+                        "type": "integer"
+                    }
+                },
+                "title": "LPREntryExitBucket",
+                "type": "object"
+            },
+            "LPREntryExitData": {
+                "additionalProperties": false,
+                "properties": {
+                    "data": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPREntryExitBucket"
+                        },
+                        "description": "A map of RFC 3339 timestamps to LPR entry/exit values for that time bucket.",
+                        "title": "Data",
+                        "type": "object"
+                    },
+                    "data_by_zone": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPREntryExitTrendSeries"
+                        },
+                        "description": "A map of LPR zone IDs to that zone's <code>summary</code> and <code>data</code>.",
+                        "title": "Data By Zone",
+                        "type": "object"
+                    },
+                    "summary": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPREntryExitSummary"
+                            }
+                        ],
+                        "description": "LPR entry/exit summary over the requested time range.",
+                        "title": "Summary"
+                    }
+                },
+                "title": "LPREntryExitData",
+                "type": "object"
+            },
+            "LPREntryExitSummary": {
+                "additionalProperties": false,
+                "properties": {
+                    "current_entries": {
+                        "default": 0,
+                        "description": "Total entries over the requested time range.",
+                        "title": "Current Entries",
+                        "type": "integer"
+                    },
+                    "current_exits": {
+                        "default": 0,
+                        "description": "Total exits over the requested time range.",
+                        "title": "Current Exits",
+                        "type": "integer"
+                    },
+                    "unique_visitors": {
+                        "default": 0,
+                        "description": "Number of unique vehicles over the requested time range.",
+                        "title": "Unique Visitors",
+                        "type": "integer"
+                    }
+                },
+                "title": "LPREntryExitSummary",
+                "type": "object"
+            },
+            "LPREntryExitTrendSeries": {
+                "additionalProperties": false,
+                "properties": {
+                    "data": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPREntryExitBucket"
+                        },
+                        "description": "A map of RFC 3339 timestamps to LPR entry/exit values for that time bucket.",
+                        "title": "Data",
+                        "type": "object"
+                    },
+                    "summary": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPREntryExitSummary"
+                            }
+                        ],
+                        "description": "LPR entry/exit summary over the requested time range.",
+                        "title": "Summary"
+                    }
+                },
+                "title": "LPREntryExitTrendSeries",
+                "type": "object"
+            },
             "LPRImageItem": {
                 "additionalProperties": false,
                 "properties": {
@@ -9390,6 +9618,88 @@
                     }
                 },
                 "title": "LPRImagesResponseV2",
+                "type": "object"
+            },
+            "LPROccupancyBucket": {
+                "additionalProperties": false,
+                "properties": {
+                    "occupancy": {
+                        "default": 0,
+                        "description": "Number of vehicles present in the zone(s).",
+                        "title": "Occupancy",
+                        "type": "integer"
+                    }
+                },
+                "title": "LPROccupancyBucket",
+                "type": "object"
+            },
+            "LPROccupancyData": {
+                "additionalProperties": false,
+                "properties": {
+                    "data": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPROccupancyBucket"
+                        },
+                        "description": "A map of RFC 3339 timestamps to LPR occupancy values for that time bucket.",
+                        "title": "Data",
+                        "type": "object"
+                    },
+                    "data_by_zone": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPROccupancyTrendSeries"
+                        },
+                        "description": "A map of LPR zone IDs to that zone's <code>summary</code> and <code>data</code>.",
+                        "title": "Data By Zone",
+                        "type": "object"
+                    },
+                    "summary": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPROccupancySummary"
+                            }
+                        ],
+                        "description": "LPR occupancy summary over the requested time range.",
+                        "title": "Summary"
+                    }
+                },
+                "title": "LPROccupancyData",
+                "type": "object"
+            },
+            "LPROccupancySummary": {
+                "additionalProperties": false,
+                "properties": {
+                    "current_occupancy": {
+                        "default": 0,
+                        "description": "Number of vehicles either currently present, or present at <code>end_time</code> if a historical window was requested.",
+                        "title": "Current Occupancy",
+                        "type": "integer"
+                    }
+                },
+                "title": "LPROccupancySummary",
+                "type": "object"
+            },
+            "LPROccupancyTrendSeries": {
+                "additionalProperties": false,
+                "properties": {
+                    "data": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/LPROccupancyBucket"
+                        },
+                        "description": "A map of RFC 3339 timestamps to LPR occupancy values for that time bucket.",
+                        "title": "Data",
+                        "type": "object"
+                    },
+                    "summary": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPROccupancySummary"
+                            }
+                        ],
+                        "description": "LPR occupancy summary over the requested time range.",
+                        "title": "Summary"
+                    }
+                },
+                "title": "LPROccupancyTrendSeries",
                 "type": "object"
             },
             "LPRReadSearchErrorResponse": {
@@ -19757,6 +20067,15 @@
                         "description": "Contains a map for aggregated helix data.",
                         "title": "Helix Data"
                     },
+                    "lpr_data": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LPRData"
+                            }
+                        ],
+                        "description": "Contains the LPR zone metrics enabled on the widget, each over time, in total and per zone.",
+                        "title": "Lpr Data"
+                    },
                     "occupancy_data": {
                         "allOf": [
                             {
@@ -19809,7 +20128,8 @@
                     "helix",
                     "conversion",
                     "queue",
-                    "deviceAlerts"
+                    "deviceAlerts",
+                    "lpr"
                 ],
                 "title": "WidgetType",
                 "type": "string"
