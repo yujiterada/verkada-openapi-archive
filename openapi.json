@@ -6876,7 +6876,7 @@
                         "type": "integer"
                     },
                     "event_type": {
-                        "description": "One or multiple comma separated values from <code>door_opened</code>, <code>door_rejected</code>, <code>door_granted</code>, <code>door_forced_open</code>, <code>door_held_open</code>, <code>door_tailgating</code>, <code>door_crowd_detection</code>, <code>door_tamper</code>, <code>door_poi_detection</code>, <code>door_initialized</code>, <code>door_armed</code>, <code>door_armed_button_pressed</code>, <code>door_aux_unlock</code>, <code>door_locked</code>, <code>door_unlocked</code>, <code>door_unarmed_event</code>, <code>door_code_entered_event</code>, <code>door_button_press_entered_event</code>, <code>door_lock_state_changed</code>, <code>door_lockdown</code>, <code>door_auxinput_change_state</code>, <code>door_auxinput_held</code>, <code>door_low_battery</code>, <code>door_critical_battery</code>, <code>door_mobile_nfc_scan_accepted</code>, <code>door_mobile_nfc_scan_rejected</code>, <code>door_user_database_corrupt</code>, <code>door_keycard_entered_accepted</code>, <code>door_keycard_entered_rejected</code>, <code>door_code_entered_accepted</code>, <code>door_code_entered_rejected</code>, <code>door_remote_unlock_accepted</code>, <code>door_remote_unlock_rejected</code>, <code>door_press_to_exit_accepted</code>, <code>door_ble_unlock_attempt_accepted</code>, <code>door_ble_unlock_attempt_rejected</code>, <code>door_acu_offline</code>, <code>door_fire_alarm_triggered</code>, <code>door_fire_alarm_released</code>, <code>door_acu_fire_alarm_triggered</code>, <code>door_acu_fire_alarm_released</code>, <code>door_schedule_toggle</code>, <code>door_acu_dpi_cut</code>, <code>door_acu_dpi_short</code>, <code>door_acu_rex_cut</code>, <code>door_acu_rex_short</code>, <code>door_acu_rex2_cut</code>, <code>door_acu_rex2_short</code>, <code>door_acu_auxinput_cut</code>, <code>door_acu_auxinput_short</code>, <code>door_lockdown_debounced</code>, <code>door_lp_presented_accepted</code>, <code>door_lp_presented_rejected</code>, <code>door_apb_double_entry</code>, <code>door_apb_double_exit</code>, <code>all_access_granted</code>, <code>all_access_rejected</code>, <code>door_auxoutput_activated</code>.<code>door_auxoutput_deactivated</code>.<code>door_schedule_override_applied</code>, <code>door_schedule_override_removed</code>, <code>door_acu_online</code>, <code>door_acu_on_backup_battery</code>, <code>door_acu_off_backup_battery</code>, <code>door_acu_on_cellular_backup</code>, <code>door_acu_off_cellular_backup</code>.",
+                        "description": "One or multiple comma separated values from <code>door_opened</code>, <code>door_rejected</code>, <code>door_granted</code>, <code>door_forced_open</code>, <code>door_held_open</code>, <code>door_tailgating</code>, <code>door_crowd_detection</code>, <code>door_tamper</code>, <code>door_poi_detection</code>, <code>door_initialized</code>, <code>door_armed</code>, <code>door_armed_button_pressed</code>, <code>door_aux_unlock</code>, <code>door_locked</code>, <code>door_unlocked</code>, <code>door_unarmed_event</code>, <code>door_code_entered_event</code>, <code>door_button_press_entered_event</code>, <code>door_lock_state_changed</code>, <code>door_lockdown</code>, <code>door_auxinput_change_state</code>, <code>door_auxinput_held</code>, <code>door_low_battery</code>, <code>door_critical_battery</code>, <code>door_mobile_nfc_scan_accepted</code>, <code>door_mobile_nfc_scan_rejected</code>, <code>door_user_database_corrupt</code>, <code>door_keycard_entered_accepted</code>, <code>door_keycard_entered_rejected</code>, <code>door_code_entered_accepted</code>, <code>door_code_entered_rejected</code>, <code>door_remote_unlock_accepted</code>, <code>door_remote_unlock_rejected</code>, <code>door_press_to_exit_accepted</code>, <code>door_ble_unlock_attempt_accepted</code>, <code>door_ble_unlock_attempt_rejected</code>, <code>door_face_presented_accepted</code>, <code>door_face_presented_rejected</code>, <code>door_acu_offline</code>, <code>door_fire_alarm_triggered</code>, <code>door_fire_alarm_released</code>, <code>door_acu_fire_alarm_triggered</code>, <code>door_acu_fire_alarm_released</code>, <code>door_schedule_toggle</code>, <code>door_acu_dpi_cut</code>, <code>door_acu_dpi_short</code>, <code>door_acu_rex_cut</code>, <code>door_acu_rex_short</code>, <code>door_acu_rex2_cut</code>, <code>door_acu_rex2_short</code>, <code>door_acu_auxinput_cut</code>, <code>door_acu_auxinput_short</code>, <code>door_lockdown_debounced</code>, <code>door_lp_presented_accepted</code>, <code>door_lp_presented_rejected</code>, <code>door_apb_double_entry</code>, <code>door_apb_double_exit</code>, <code>all_access_granted</code>, <code>all_access_rejected</code>, <code>door_auxoutput_activated</code>, <code>door_auxoutput_deactivated</code>, <code>door_schedule_override_applied</code>, <code>door_schedule_override_removed</code>, <code>door_acu_online</code>, <code>door_acu_on_backup_battery</code>, <code>door_acu_off_backup_battery</code>, <code>door_acu_on_cellular_backup</code>, <code>door_acu_off_cellular_backup</code>.",
                         "title": "Event Type",
                         "type": "string"
                     },
@@ -25174,7 +25174,7 @@
                         "name": "event_type",
                         "required": false,
                         "schema": {
-                            "description": "One or multiple comma separated values from <code>door_opened</code>, <code>door_rejected</code>, <code>door_granted</code>, <code>door_forced_open</code>, <code>door_held_open</code>, <code>door_tailgating</code>, <code>door_crowd_detection</code>, <code>door_tamper</code>, <code>door_poi_detection</code>, <code>door_initialized</code>, <code>door_armed</code>, <code>door_armed_button_pressed</code>, <code>door_aux_unlock</code>, <code>door_locked</code>, <code>door_unlocked</code>, <code>door_unarmed_event</code>, <code>door_code_entered_event</code>, <code>door_button_press_entered_event</code>, <code>door_lock_state_changed</code>, <code>door_lockdown</code>, <code>door_auxinput_change_state</code>, <code>door_auxinput_held</code>, <code>door_low_battery</code>, <code>door_critical_battery</code>, <code>door_mobile_nfc_scan_accepted</code>, <code>door_mobile_nfc_scan_rejected</code>, <code>door_user_database_corrupt</code>, <code>door_keycard_entered_accepted</code>, <code>door_keycard_entered_rejected</code>, <code>door_code_entered_accepted</code>, <code>door_code_entered_rejected</code>, <code>door_remote_unlock_accepted</code>, <code>door_remote_unlock_rejected</code>, <code>door_press_to_exit_accepted</code>, <code>door_ble_unlock_attempt_accepted</code>, <code>door_ble_unlock_attempt_rejected</code>, <code>door_acu_offline</code>, <code>door_fire_alarm_triggered</code>, <code>door_fire_alarm_released</code>, <code>door_acu_fire_alarm_triggered</code>, <code>door_acu_fire_alarm_released</code>, <code>door_schedule_toggle</code>, <code>door_acu_dpi_cut</code>, <code>door_acu_dpi_short</code>, <code>door_acu_rex_cut</code>, <code>door_acu_rex_short</code>, <code>door_acu_rex2_cut</code>, <code>door_acu_rex2_short</code>, <code>door_acu_auxinput_cut</code>, <code>door_acu_auxinput_short</code>, <code>door_lockdown_debounced</code>, <code>door_lp_presented_accepted</code>, <code>door_lp_presented_rejected</code>, <code>door_apb_double_entry</code>, <code>door_apb_double_exit</code>, <code>all_access_granted</code>, <code>all_access_rejected</code>, <code>door_auxoutput_activated</code>.<code>door_auxoutput_deactivated</code>.<code>door_schedule_override_applied</code>, <code>door_schedule_override_removed</code>, <code>door_acu_online</code>, <code>door_acu_on_backup_battery</code>, <code>door_acu_off_backup_battery</code>, <code>door_acu_on_cellular_backup</code>, <code>door_acu_off_cellular_backup</code>.",
+                            "description": "One or multiple comma separated values from <code>door_opened</code>, <code>door_rejected</code>, <code>door_granted</code>, <code>door_forced_open</code>, <code>door_held_open</code>, <code>door_tailgating</code>, <code>door_crowd_detection</code>, <code>door_tamper</code>, <code>door_poi_detection</code>, <code>door_initialized</code>, <code>door_armed</code>, <code>door_armed_button_pressed</code>, <code>door_aux_unlock</code>, <code>door_locked</code>, <code>door_unlocked</code>, <code>door_unarmed_event</code>, <code>door_code_entered_event</code>, <code>door_button_press_entered_event</code>, <code>door_lock_state_changed</code>, <code>door_lockdown</code>, <code>door_auxinput_change_state</code>, <code>door_auxinput_held</code>, <code>door_low_battery</code>, <code>door_critical_battery</code>, <code>door_mobile_nfc_scan_accepted</code>, <code>door_mobile_nfc_scan_rejected</code>, <code>door_user_database_corrupt</code>, <code>door_keycard_entered_accepted</code>, <code>door_keycard_entered_rejected</code>, <code>door_code_entered_accepted</code>, <code>door_code_entered_rejected</code>, <code>door_remote_unlock_accepted</code>, <code>door_remote_unlock_rejected</code>, <code>door_press_to_exit_accepted</code>, <code>door_ble_unlock_attempt_accepted</code>, <code>door_ble_unlock_attempt_rejected</code>, <code>door_face_presented_accepted</code>, <code>door_face_presented_rejected</code>, <code>door_acu_offline</code>, <code>door_fire_alarm_triggered</code>, <code>door_fire_alarm_released</code>, <code>door_acu_fire_alarm_triggered</code>, <code>door_acu_fire_alarm_released</code>, <code>door_schedule_toggle</code>, <code>door_acu_dpi_cut</code>, <code>door_acu_dpi_short</code>, <code>door_acu_rex_cut</code>, <code>door_acu_rex_short</code>, <code>door_acu_rex2_cut</code>, <code>door_acu_rex2_short</code>, <code>door_acu_auxinput_cut</code>, <code>door_acu_auxinput_short</code>, <code>door_lockdown_debounced</code>, <code>door_lp_presented_accepted</code>, <code>door_lp_presented_rejected</code>, <code>door_apb_double_entry</code>, <code>door_apb_double_exit</code>, <code>all_access_granted</code>, <code>all_access_rejected</code>, <code>door_auxoutput_activated</code>, <code>door_auxoutput_deactivated</code>, <code>door_schedule_override_applied</code>, <code>door_schedule_override_removed</code>, <code>door_acu_online</code>, <code>door_acu_on_backup_battery</code>, <code>door_acu_off_backup_battery</code>, <code>door_acu_on_cellular_backup</code>, <code>door_acu_off_cellular_backup</code>.",
                             "title": "Event Type",
                             "type": "string"
                         }
@@ -31485,6 +31485,574 @@
                 ]
             }
         },
+        "/v2/cameras/helix/event_types": {
+            "get": {
+                "description": "Lists the video tagging (Helix) event types for the organization,\nor only the one whose name exactly matches `name`. Results are returned in the `items`\narray with cursor-based pagination: pass `limit` to control page size,\nthen pass the returned `cursor` on subsequent requests until `cursor`\nis null.",
+                "operationId": "getVideoTaggingEventTypesViewV2",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "name",
+                        "required": false,
+                        "schema": {
+                            "description": "Return only the event type with exactly this name.",
+                            "minLength": 1,
+                            "title": "Name",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "Maximum number of event types to return per page. Default is 100.",
+                            "exclusiveMinimum": true,
+                            "maximum": 1000,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Opaque pagination cursor from a previous response. Use it to fetch the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetVideoTaggingEventTypesResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    }
+                },
+                "summary": "Get List of Helix Event Types",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "post": {
+                "description": "Creates a video tagging (Helix) event type for the organization. The\n`event_schema` lists the attributes events of this type can carry and\nthe type of each: `string`, `boolean`, `integer` or `float`. An\nattribute name already used by another event type in the organization\nmust have the same type. A schema can have at most 40 attributes, and\nthe event type name and each attribute name at most 40 characters. An\norganization can have at most 25 event types. Returns HTTP 201 Created\nwith the event type and its `event_type_uid`, or HTTP 409 if an event\ntype with that name already exists or the organization is at its\nlimit.",
+                "operationId": "postVideoTaggingEventTypesViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VideoTaggingEventTypePostBodyRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
+                                }
+                            }
+                        },
+                        "description": "Created"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    }
+                },
+                "summary": "Create a Helix Event Type",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/helix/event_types/{event_type_uid}": {
+            "delete": {
+                "description": "Deletes the video tagging event type with the given `event_type_uid`.\nReturns HTTP 204 No Content on success.",
+                "operationId": "deleteVideoTaggingEventTypeViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_type_uid",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Delete a Helix Event Type",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "get": {
+                "description": "Retrieves the video tagging event type with the given `event_type_uid`.",
+                "operationId": "getVideoTaggingEventTypeViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_type_uid",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Get a Helix Event Type",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "patch": {
+                "description": "Partially updates the video tagging event type with the given\n`event_type_uid`. Only the fields supplied in the request body are\nmodified: `name` renames the event type, and `event_schema` replaces\nits schema. Attributes can be added or removed, but an attribute that\nis kept cannot change type. At least one field is required. Returns\nHTTP 200 with the event type as updated, or HTTP 409 if another event\ntype already has the new name.",
+                "operationId": "patchVideoTaggingEventTypeViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_type_uid",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchVideoTaggingEventTypeRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    }
+                },
+                "summary": "Update a Helix Event Type",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/helix/events": {
+            "post": {
+                "description": "Creates a video tagging (Helix) event for a camera at a specific time.\nThe `occurred_at` field must be in ISO 8601 format (e.g.,\n`2025-07-17T21:06:20Z`), must be after 2020-01-01, and no more than one\nday in the future.\n\nReturns HTTP 202 Accepted with the event and its `event_id`. The event\nis stored asynchronously, so it may take a moment before it can be\nretrieved, updated, deleted or found by search. Each request creates a\nnew event, including when another event has the same camera, event type\nand time.",
+                "operationId": "postVideoTaggingEventsViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VideoTaggingEventPostBodyRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Create a Helix Event",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/helix/events/batch": {
+            "post": {
+                "description": "Accepts up to 100 events under the `items` key and returns HTTP 202\nAccepted with the created events, in the same order, each with its\n`event_id`. If any event is invalid the request fails and no event is\ncreated, and when the request has more than one event the error names\nthe failing one by its position as `items[N]`.\nIf the request fails with a server error, some of the events\nmay already have been created, so retrying it can create duplicates.\nThe events are stored asynchronously, so it may take a moment before\nthey can be retrieved, updated, deleted or found by search.",
+                "operationId": "postVideoTaggingEventBatchViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VideoTaggingEventBatchRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventBatchResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Create Helix Events in Batch",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/helix/events/query": {
+            "post": {
+                "description": "Searches video tagging (Helix) events matching the supplied filters.\nTime filters (`start_time`, `end_time`) must be in ISO 8601 format. Use\ncursor-based pagination: pass `limit` to control page size, then pass the\nreturned `cursor` value on subsequent requests until `cursor` is null.\nWhen `end_time` is omitted the search runs up to the current time, and\nwhen `start_time` is omitted it starts one year before the current\ntime. `camera_ids` accepts at most 1000 cameras; omit it to search\nevery camera. The response `items` return `occurred_at` in RFC 3339\nformat.",
+                "operationId": "postVideoTaggingEventSearchViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VideoTaggingEventSearchRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventSearchResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Search Helix Events",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/helix/events/{event_id}": {
+            "delete": {
+                "description": "Deletes the video tagging event with the given `event_id`. Returns\nHTTP 204 No Content on success. The deletion is applied asynchronously,\nso for a few seconds the event may still be returned when it is\nretrieved or searched for.",
+                "operationId": "deleteVideoTaggingEventViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Delete a Helix Event",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "get": {
+                "description": "Retrieves the video tagging event with the given `event_id`. The\nresponse returns `occurred_at` in RFC 3339 format.",
+                "operationId": "getVideoTaggingEventViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Get a Helix Event",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "patch": {
+                "description": "Partially updates the video tagging event with the given `event_id`.\nOnly the fields supplied in the request body are modified: `flagged`\nsets the flag, and `attributes` replaces the event's attributes. The\nevent's camera, event type and time cannot be changed.\n\nReturns HTTP 200 with the event after the changes in this request are\napplied. Fields not supplied in this request are read from the search\nindex, so they may not yet reflect another update made in the last few\nseconds. The change is stored asynchronously, so for a few seconds\nretrieving or searching for the event may still return its previous\nvalues.",
+                "operationId": "patchVideoTaggingEventViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchVideoTaggingEventRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Update a Helix Event",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
         "/v2/cameras/lpr/license_plates_of_interest": {
             "get": {
                 "description": "Returns creation time, description, and license plate number for all\nLicense Plates of Interest for an organization.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
@@ -32428,574 +32996,6 @@
                 "summary": "Get Camera Sites",
                 "tags": [
                     "Devices"
-                ]
-            }
-        },
-        "/v2/cameras/video_tagging/event_types": {
-            "get": {
-                "description": "Lists the video tagging (Helix) event types for the organization,\nor only the one whose name exactly matches `name`. Results are returned in the `items`\narray with cursor-based pagination: pass `limit` to control page size,\nthen pass the returned `cursor` on subsequent requests until `cursor`\nis null.",
-                "operationId": "getVideoTaggingEventTypesViewV2",
-                "parameters": [
-                    {
-                        "in": "query",
-                        "name": "name",
-                        "required": false,
-                        "schema": {
-                            "description": "Return only the event type with exactly this name.",
-                            "minLength": 1,
-                            "title": "Name",
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "limit",
-                        "required": false,
-                        "schema": {
-                            "default": 100,
-                            "description": "Maximum number of event types to return per page. Default is 100.",
-                            "exclusiveMinimum": true,
-                            "maximum": 1000,
-                            "minimum": 0,
-                            "title": "Limit",
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "in": "query",
-                        "name": "cursor",
-                        "required": false,
-                        "schema": {
-                            "description": "Opaque pagination cursor from a previous response. Use it to fetch the next page of results.",
-                            "title": "Cursor",
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/GetVideoTaggingEventTypesResponseV2"
-                                }
-                            }
-                        },
-                        "description": "OK"
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Bad Request"
-                    }
-                },
-                "summary": "Get List of Helix Event Types",
-                "tags": [
-                    "Methods"
-                ]
-            },
-            "post": {
-                "description": "Creates a video tagging (Helix) event type for the organization. The\n`event_schema` lists the attributes events of this type can carry and\nthe type of each: `string`, `boolean`, `integer` or `float`. An\nattribute name already used by another event type in the organization\nmust have the same type. A schema can have at most 40 attributes, and\nthe event type name and each attribute name at most 40 characters. An\norganization can have at most 25 event types. Returns HTTP 201 Created\nwith the event type and its `event_type_uid`, or HTTP 409 if an event\ntype with that name already exists or the organization is at its\nlimit.",
-                "operationId": "postVideoTaggingEventTypesViewV2",
-                "parameters": [],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/VideoTaggingEventTypePostBodyRequestV2"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "ok"
-                    },
-                    "201": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
-                                }
-                            }
-                        },
-                        "description": "Created"
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Bad Request"
-                    },
-                    "409": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Conflict"
-                    }
-                },
-                "summary": "Create a Helix Event Type",
-                "tags": [
-                    "Methods"
-                ]
-            }
-        },
-        "/v2/cameras/video_tagging/event_types/{event_type_uid}": {
-            "delete": {
-                "description": "Deletes the video tagging event type with the given `event_type_uid`.\nReturns HTTP 204 No Content on success.",
-                "operationId": "deleteVideoTaggingEventTypeViewV2",
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "event_type_uid",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "ok"
-                    },
-                    "204": {
-                        "description": "No Content"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    }
-                },
-                "summary": "Delete a Helix Event Type",
-                "tags": [
-                    "Methods"
-                ]
-            },
-            "get": {
-                "description": "Retrieves the video tagging event type with the given `event_type_uid`.",
-                "operationId": "getVideoTaggingEventTypeViewV2",
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "event_type_uid",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
-                                }
-                            }
-                        },
-                        "description": "OK"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    }
-                },
-                "summary": "Get a Helix Event Type",
-                "tags": [
-                    "Methods"
-                ]
-            },
-            "patch": {
-                "description": "Partially updates the video tagging event type with the given\n`event_type_uid`. Only the fields supplied in the request body are\nmodified: `name` renames the event type, and `event_schema` replaces\nits schema. Attributes can be added or removed, but an attribute that\nis kept cannot change type. At least one field is required. Returns\nHTTP 200 with the event type as updated, or HTTP 409 if another event\ntype already has the new name.",
-                "operationId": "patchVideoTaggingEventTypeViewV2",
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "event_type_uid",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PatchVideoTaggingEventTypeRequestV2"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
-                                }
-                            }
-                        },
-                        "description": "OK"
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Bad Request"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    },
-                    "409": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Conflict"
-                    }
-                },
-                "summary": "Update a Helix Event Type",
-                "tags": [
-                    "Methods"
-                ]
-            }
-        },
-        "/v2/cameras/video_tagging/events": {
-            "post": {
-                "description": "Creates a video tagging (Helix) event for a camera at a specific time.\nThe `occurred_at` field must be in ISO 8601 format (e.g.,\n`2025-07-17T21:06:20Z`), must be after 2020-01-01, and no more than one\nday in the future.\n\nReturns HTTP 202 Accepted with the event and its `event_id`. The event\nis stored asynchronously, so it may take a moment before it can be\nretrieved, updated, deleted or found by search. Each request creates a\nnew event, including when another event has the same camera, event type\nand time.",
-                "operationId": "postVideoTaggingEventsViewV2",
-                "parameters": [],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/VideoTaggingEventPostBodyRequestV2"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "ok"
-                    },
-                    "202": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
-                                }
-                            }
-                        },
-                        "description": "Accepted"
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Bad Request"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    }
-                },
-                "summary": "Create a Helix Event",
-                "tags": [
-                    "Methods"
-                ]
-            }
-        },
-        "/v2/cameras/video_tagging/events/batch": {
-            "post": {
-                "description": "Accepts up to 100 events under the `items` key and returns HTTP 202\nAccepted with the created events, in the same order, each with its\n`event_id`. If any event is invalid the request fails and no event is\ncreated, and when the request has more than one event the error names\nthe failing one by its position as `items[N]`.\nIf the request fails with a server error, some of the events\nmay already have been created, so retrying it can create duplicates.\nThe events are stored asynchronously, so it may take a moment before\nthey can be retrieved, updated, deleted or found by search.",
-                "operationId": "postVideoTaggingEventBatchViewV2",
-                "parameters": [],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/VideoTaggingEventBatchRequestV2"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "ok"
-                    },
-                    "202": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/VideoTaggingEventBatchResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Accepted"
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Bad Request"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    }
-                },
-                "summary": "Create Helix Events in Batch",
-                "tags": [
-                    "Methods"
-                ]
-            }
-        },
-        "/v2/cameras/video_tagging/events/query": {
-            "post": {
-                "description": "Searches video tagging (Helix) events matching the supplied filters.\nTime filters (`start_time`, `end_time`) must be in ISO 8601 format. Use\ncursor-based pagination: pass `limit` to control page size, then pass the\nreturned `cursor` value on subsequent requests until `cursor` is null.\nWhen `end_time` is omitted the search runs up to the current time, and\nwhen `start_time` is omitted it starts one year before the current\ntime. `camera_ids` accepts at most 1000 cameras; omit it to search\nevery camera. The response `items` return `occurred_at` in RFC 3339\nformat.",
-                "operationId": "postVideoTaggingEventSearchViewV2",
-                "parameters": [],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/VideoTaggingEventSearchRequestV2"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/VideoTaggingEventSearchResponseV2"
-                                }
-                            }
-                        },
-                        "description": "OK"
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Bad Request"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    }
-                },
-                "summary": "Search Helix Events",
-                "tags": [
-                    "Methods"
-                ]
-            }
-        },
-        "/v2/cameras/video_tagging/events/{event_id}": {
-            "delete": {
-                "description": "Deletes the video tagging event with the given `event_id`. Returns\nHTTP 204 No Content on success. The deletion is applied asynchronously,\nso for a few seconds the event may still be returned when it is\nretrieved or searched for.",
-                "operationId": "deleteVideoTaggingEventViewV2",
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "event_id",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "ok"
-                    },
-                    "204": {
-                        "description": "No Content"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    }
-                },
-                "summary": "Delete a Helix Event",
-                "tags": [
-                    "Methods"
-                ]
-            },
-            "get": {
-                "description": "Retrieves the video tagging event with the given `event_id`. The\nresponse returns `occurred_at` in RFC 3339 format.",
-                "operationId": "getVideoTaggingEventViewV2",
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "event_id",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
-                                }
-                            }
-                        },
-                        "description": "OK"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    }
-                },
-                "summary": "Get a Helix Event",
-                "tags": [
-                    "Methods"
-                ]
-            },
-            "patch": {
-                "description": "Partially updates the video tagging event with the given `event_id`.\nOnly the fields supplied in the request body are modified: `flagged`\nsets the flag, and `attributes` replaces the event's attributes. The\nevent's camera, event type and time cannot be changed.\n\nReturns HTTP 200 with the event after the changes in this request are\napplied. Fields not supplied in this request are read from the search\nindex, so they may not yet reflect another update made in the last few\nseconds. The change is stored asynchronously, so for a few seconds\nretrieving or searching for the event may still return its previous\nvalues.",
-                "operationId": "patchVideoTaggingEventViewV2",
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "event_id",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/PatchVideoTaggingEventRequestV2"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
-                                }
-                            }
-                        },
-                        "description": "OK"
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Bad Request"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    }
-                },
-                "summary": "Update a Helix Event",
-                "tags": [
-                    "Methods"
                 ]
             }
         },
