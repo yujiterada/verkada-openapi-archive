@@ -8396,17 +8396,11 @@
                 "type": "object"
             },
             "GetVideoTaggingEventTypesRequestV2": {
-                "description": "Query parameters for listing video tagging (Helix) event types (GET).\n\nMigrated from v1 `VideoTaggingEventTypeListRequestV1`.\n\nv2 changes from v1:\n- Adds cursor-based pagination via `limit` and `cursor`. The v1 endpoint\n  returned the full unpaginated list with no page controls.\n- `event_type_uid` and `name` remain optional server-side filters (already\n  snake_case).",
+                "description": "Filters and paging for listing video tagging (Helix) event types.",
                 "properties": {
                     "cursor": {
-                        "description": "Base62-encoded pagination cursor from a previous response. Use to fetch the next page of results.",
+                        "description": "Opaque pagination cursor from a previous response. Use it to fetch the next page of results.",
                         "title": "Cursor",
-                        "type": "string"
-                    },
-                    "event_type_uid": {
-                        "description": "Filter by the unique identifier of the event type.",
-                        "minLength": 1,
-                        "title": "Event Type Uid",
                         "type": "string"
                     },
                     "limit": {
@@ -8419,7 +8413,7 @@
                         "type": "integer"
                     },
                     "name": {
-                        "description": "Filter by the name of the event type.",
+                        "description": "Return only the event type with exactly this name.",
                         "minLength": 1,
                         "title": "Name",
                         "type": "string"
@@ -8430,10 +8424,10 @@
             },
             "GetVideoTaggingEventTypesResponseV2": {
                 "additionalProperties": false,
-                "description": "Response schema for listing video tagging (Helix) event types (GET).\n\nMigrated from v1 `VideoTaggingEventTypeListV1`.\n\nv2 changes from v1:\n- The v1 `event_types` array is renamed to `items`, per the v2\n  response-structure standard.\n- Adds an optional Base62-encoded `cursor` for fetching the next page;\n  `null` when there are no more pages.",
+                "description": "One page of video tagging (Helix) event types. `cursor` is null when there\nare no more pages.",
                 "properties": {
                     "cursor": {
-                        "description": "Base62-encoded pagination cursor for the next page of results. Null if there are no more pages.",
+                        "description": "Opaque pagination cursor for the next page of results. Null if there are no more pages.",
                         "title": "Cursor",
                         "type": "string"
                     },
@@ -12873,15 +12867,27 @@
                 "type": "object"
             },
             "PatchVideoTaggingEventTypeRequestV2": {
-                "description": "Request body for partially updating a Helix event type (PATCH).\n\nMigrated from v1 `PatchVideoTaggingEventTypeRequestV1` with no field\nchanges. Both fields are optional, matching v2 PATCH (partial update)\nsemantics: only the fields supplied in the body are modified.",
+                "description": "The fields to change on a video tagging (Helix) event type. Fields left out\nare not changed.",
+                "example": {
+                    "name": "purchase"
+                },
                 "properties": {
                     "event_schema": {
-                        "description": "The schema of the event type.",
+                        "additionalProperties": {
+                            "enum": [
+                                "string",
+                                "boolean",
+                                "integer",
+                                "float"
+                            ],
+                            "type": "string"
+                        },
+                        "description": "The attributes events of this type can carry, as a map from attribute name to its type. A type is one of `string`, `boolean`, `integer` or `float`. At most 40 attributes, each with a name of at most 40 characters. An attribute name used by another event type in the organization must have the same type here. When given, it replaces the whole schema; an attribute that is kept cannot change type.",
                         "title": "Event Schema",
                         "type": "object"
                     },
                     "name": {
-                        "description": "The name of the event type.",
+                        "description": "The name of the event type, at most 40 characters. It must be unique in the organization.",
                         "minLength": 1,
                         "title": "Name",
                         "type": "string"
@@ -15716,7 +15722,7 @@
                         "type": "array"
                     },
                     "scenario_types": {
-                        "description": "Types of scenarios to filter by (e.g., LOCKDOWN, EVACUATE, CUSTOM_TYPE). Accepts any string values for pass-through filtering.",
+                        "description": "Types of scenarios to filter by. Supported types: HOLD, SECURE, LOCKDOWN, EVACUATE, SHELTER.",
                         "items": {
                             "type": "string"
                         },
@@ -15769,7 +15775,7 @@
                         "type": "array"
                     },
                     "scenario_types": {
-                        "description": "Filter the response to scenarios of any of these types (for example `LOCKDOWN`, `EVACUATE`).",
+                        "description": "Filter the response to scenarios of any of these types. Supported types: `HOLD`, `SECURE`, `LOCKDOWN`, `EVACUATE`, `SHELTER`.",
                         "items": {
                             "type": "string"
                         },
@@ -15895,7 +15901,7 @@
                         "type": "string"
                     },
                     "scenario_type": {
-                        "description": "Custom scenario type string (e.g., LOCKDOWN, EVACUATE, CUSTOM_TYPE).",
+                        "description": "Scenario type. One of HOLD, SECURE, LOCKDOWN, EVACUATE, SHELTER.",
                         "title": "Scenario Type",
                         "type": "string"
                     },
@@ -16007,7 +16013,7 @@
                         "type": "string"
                     },
                     "scenario_type": {
-                        "description": "Scenario type discriminator (for example `LOCKDOWN`, `EVACUATE`, or a custom type defined by the organization).",
+                        "description": "Scenario type. One of `HOLD`, `SECURE`, `LOCKDOWN`, `EVACUATE`, `SHELTER`.",
                         "title": "Scenario Type",
                         "type": "string"
                     },
@@ -18881,22 +18887,6 @@
                 "title": "VideoTaggingEventTypeModifyQueryRequestV1",
                 "type": "object"
             },
-            "VideoTaggingEventTypeModifyQueryRequestV2": {
-                "description": "Query parameter identifying the event type to modify (PATCH / DELETE).\n\nMigrated from v1 `VideoTaggingEventTypeModifyQueryRequestV1` with no field\nchanges; `event_type_uid` is already snake_case.",
-                "properties": {
-                    "event_type_uid": {
-                        "description": "The unique identifier of the event type.",
-                        "minLength": 1,
-                        "title": "Event Type Uid",
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "event_type_uid"
-                ],
-                "title": "VideoTaggingEventTypeModifyQueryRequestV2",
-                "type": "object"
-            },
             "VideoTaggingEventTypePostBodyRequestV1": {
                 "properties": {
                     "event_schema": {
@@ -18918,21 +18908,32 @@
                 "type": "object"
             },
             "VideoTaggingEventTypePostBodyRequestV2": {
-                "description": "Request body for creating a Helix event type.\n\nMigrated from v1 `VideoTaggingEventTypePostBodyRequestV1` with no field\nchanges (both fields are already snake_case and contain no timestamps).",
+                "description": "A video tagging (Helix) event type to create.",
                 "example": {
                     "event_schema": {
-                        "cashier": "string"
+                        "cashier": "string",
+                        "refund": "boolean",
+                        "total": "float"
                     },
                     "name": "purchase"
                 },
                 "properties": {
                     "event_schema": {
-                        "description": "The schema of the event type.",
+                        "additionalProperties": {
+                            "enum": [
+                                "string",
+                                "boolean",
+                                "integer",
+                                "float"
+                            ],
+                            "type": "string"
+                        },
+                        "description": "The attributes events of this type can carry, as a map from attribute name to its type. A type is one of `string`, `boolean`, `integer` or `float`. At most 40 attributes, each with a name of at most 40 characters. An attribute name used by another event type in the organization must have the same type here.",
                         "title": "Event Schema",
                         "type": "object"
                     },
                     "name": {
-                        "description": "The name of the event type.",
+                        "description": "The name of the event type, at most 40 characters. It must be unique in the organization.",
                         "minLength": 1,
                         "title": "Name",
                         "type": "string"
@@ -18988,18 +18989,19 @@
             },
             "VideoTaggingEventTypeV2": {
                 "additionalProperties": false,
-                "description": "A single video tagging (Helix) event type in v2 format.\n\nMigrated from v1 `VideoTaggingEventTypeV1`. All fields are already\nsnake_case; no changes were required to meet v2 naming standards.",
+                "description": "A video tagging (Helix) event type.",
                 "example": {
                     "event_schema": {
-                        "cashier": "string"
+                        "cashier": "string",
+                        "refund": "boolean",
+                        "total": "float"
                     },
                     "event_type_uid": "0a5b38d4-0308-4274-99b3-2b2f40d40deb",
-                    "name": "purchase",
-                    "org_id": "0a5b38d4-0308-4274-99b3-2b2f40d40deb"
+                    "name": "purchase"
                 },
                 "properties": {
                     "event_schema": {
-                        "description": "The schema of the event type.",
+                        "description": "The attributes events of this type can carry, as a map from attribute name to its type. A type is one of `string`, `boolean`, `integer` or `float`. At most 40 attributes, each with a name of at most 40 characters. An attribute name used by another event type in the organization must have the same type here.",
                         "title": "Event Schema",
                         "type": "object"
                     },
@@ -19012,15 +19014,9 @@
                         "description": "The name of the event type.",
                         "title": "Name",
                         "type": "string"
-                    },
-                    "org_id": {
-                        "description": "The unique identifier of the organization.",
-                        "title": "Org Id",
-                        "type": "string"
                     }
                 },
                 "required": [
-                    "org_id",
                     "event_type_uid",
                     "name",
                     "event_schema"
@@ -22682,7 +22678,7 @@
                         "name": "scenario_types",
                         "required": false,
                         "schema": {
-                            "description": "Types of scenarios to filter by (e.g., LOCKDOWN, EVACUATE, CUSTOM_TYPE). Accepts any string values for pass-through filtering.",
+                            "description": "Types of scenarios to filter by. Supported types: HOLD, SECURE, LOCKDOWN, EVACUATE, SHELTER.",
                             "items": {
                                 "type": "string"
                             },
@@ -29071,7 +29067,7 @@
                         "name": "scenario_types",
                         "required": false,
                         "schema": {
-                            "description": "Filter the response to scenarios of any of these types (for example `LOCKDOWN`, `EVACUATE`).",
+                            "description": "Filter the response to scenarios of any of these types. Supported types: `HOLD`, `SECURE`, `LOCKDOWN`, `EVACUATE`, `SHELTER`.",
                             "items": {
                                 "type": "string"
                             },
@@ -32435,6 +32431,574 @@
                 ]
             }
         },
+        "/v2/cameras/video_tagging/event_types": {
+            "get": {
+                "description": "Lists the video tagging (Helix) event types for the organization,\nor only the one whose name exactly matches `name`. Results are returned in the `items`\narray with cursor-based pagination: pass `limit` to control page size,\nthen pass the returned `cursor` on subsequent requests until `cursor`\nis null.",
+                "operationId": "getVideoTaggingEventTypesViewV2",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "name",
+                        "required": false,
+                        "schema": {
+                            "description": "Return only the event type with exactly this name.",
+                            "minLength": 1,
+                            "title": "Name",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "Maximum number of event types to return per page. Default is 100.",
+                            "exclusiveMinimum": true,
+                            "maximum": 1000,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Opaque pagination cursor from a previous response. Use it to fetch the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetVideoTaggingEventTypesResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    }
+                },
+                "summary": "Get List of Helix Event Types",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "post": {
+                "description": "Creates a video tagging (Helix) event type for the organization. The\n`event_schema` lists the attributes events of this type can carry and\nthe type of each: `string`, `boolean`, `integer` or `float`. An\nattribute name already used by another event type in the organization\nmust have the same type. A schema can have at most 40 attributes, and\nthe event type name and each attribute name at most 40 characters. An\norganization can have at most 25 event types. Returns HTTP 201 Created\nwith the event type and its `event_type_uid`, or HTTP 409 if an event\ntype with that name already exists or the organization is at its\nlimit.",
+                "operationId": "postVideoTaggingEventTypesViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VideoTaggingEventTypePostBodyRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
+                                }
+                            }
+                        },
+                        "description": "Created"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    }
+                },
+                "summary": "Create a Helix Event Type",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/video_tagging/event_types/{event_type_uid}": {
+            "delete": {
+                "description": "Deletes the video tagging event type with the given `event_type_uid`.\nReturns HTTP 204 No Content on success.",
+                "operationId": "deleteVideoTaggingEventTypeViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_type_uid",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Delete a Helix Event Type",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "get": {
+                "description": "Retrieves the video tagging event type with the given `event_type_uid`.",
+                "operationId": "getVideoTaggingEventTypeViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_type_uid",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Get a Helix Event Type",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "patch": {
+                "description": "Partially updates the video tagging event type with the given\n`event_type_uid`. Only the fields supplied in the request body are\nmodified: `name` renames the event type, and `event_schema` replaces\nits schema. Attributes can be added or removed, but an attribute that\nis kept cannot change type. At least one field is required. Returns\nHTTP 200 with the event type as updated, or HTTP 409 if another event\ntype already has the new name.",
+                "operationId": "patchVideoTaggingEventTypeViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_type_uid",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchVideoTaggingEventTypeRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventTypeV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    }
+                },
+                "summary": "Update a Helix Event Type",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/video_tagging/events": {
+            "post": {
+                "description": "Creates a video tagging (Helix) event for a camera at a specific time.\nThe `occurred_at` field must be in ISO 8601 format (e.g.,\n`2025-07-17T21:06:20Z`), must be after 2020-01-01, and no more than one\nday in the future.\n\nReturns HTTP 202 Accepted with the event and its `event_id`. The event\nis stored asynchronously, so it may take a moment before it can be\nretrieved, updated, deleted or found by search. Each request creates a\nnew event, including when another event has the same camera, event type\nand time.",
+                "operationId": "postVideoTaggingEventsViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VideoTaggingEventPostBodyRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Create a Helix Event",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/video_tagging/events/batch": {
+            "post": {
+                "description": "Accepts up to 100 events under the `items` key and returns HTTP 202\nAccepted with the created events, in the same order, each with its\n`event_id`. If any event is invalid the request fails and no event is\ncreated, and when the request has more than one event the error names\nthe failing one by its position as `items[N]`.\nIf the request fails with a server error, some of the events\nmay already have been created, so retrying it can create duplicates.\nThe events are stored asynchronously, so it may take a moment before\nthey can be retrieved, updated, deleted or found by search.",
+                "operationId": "postVideoTaggingEventBatchViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VideoTaggingEventBatchRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventBatchResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Create Helix Events in Batch",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/video_tagging/events/query": {
+            "post": {
+                "description": "Searches video tagging (Helix) events matching the supplied filters.\nTime filters (`start_time`, `end_time`) must be in ISO 8601 format. Use\ncursor-based pagination: pass `limit` to control page size, then pass the\nreturned `cursor` value on subsequent requests until `cursor` is null.\nWhen `end_time` is omitted the search runs up to the current time, and\nwhen `start_time` is omitted it starts one year before the current\ntime. `camera_ids` accepts at most 1000 cameras; omit it to search\nevery camera. The response `items` return `occurred_at` in RFC 3339\nformat.",
+                "operationId": "postVideoTaggingEventSearchViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VideoTaggingEventSearchRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventSearchResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Search Helix Events",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
+        "/v2/cameras/video_tagging/events/{event_id}": {
+            "delete": {
+                "description": "Deletes the video tagging event with the given `event_id`. Returns\nHTTP 204 No Content on success. The deletion is applied asynchronously,\nso for a few seconds the event may still be returned when it is\nretrieved or searched for.",
+                "operationId": "deleteVideoTaggingEventViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Delete a Helix Event",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "get": {
+                "description": "Retrieves the video tagging event with the given `event_id`. The\nresponse returns `occurred_at` in RFC 3339 format.",
+                "operationId": "getVideoTaggingEventViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Get a Helix Event",
+                "tags": [
+                    "Methods"
+                ]
+            },
+            "patch": {
+                "description": "Partially updates the video tagging event with the given `event_id`.\nOnly the fields supplied in the request body are modified: `flagged`\nsets the flag, and `attributes` replaces the event's attributes. The\nevent's camera, event type and time cannot be changed.\n\nReturns HTTP 200 with the event after the changes in this request are\napplied. Fields not supplied in this request are read from the search\nindex, so they may not yet reflect another update made in the last few\nseconds. The change is stored asynchronously, so for a few seconds\nretrieving or searching for the event may still return its previous\nvalues.",
+                "operationId": "patchVideoTaggingEventViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "event_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchVideoTaggingEventRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VideoTaggingEventV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    }
+                },
+                "summary": "Update a Helix Event",
+                "tags": [
+                    "Methods"
+                ]
+            }
+        },
         "/v2/cameras/{camera_id}/analytics/max_object_counts": {
             "get": {
                 "description": "Returns the max count of people and vehicles within a specified time range.\n\nTimestamps (`start_time`, `end_time`) are provided as ISO 8601 strings\n(e.g. `2025-07-17T21:06:20Z`).",
@@ -34463,6 +35027,247 @@
                 ]
             }
         },
+        "/v2/guest/deny_lists": {
+            "delete": {
+                "description": "Deletes all deny list entries — including the source CSV, person-of-interest\nentries, and photos in S3 — for the caller's organization. When `site_id`\nis provided as a query parameter, only that site's deny list is deleted;\notherwise the organization-wide deny list is deleted.\n\nReturns 204 No Content on success with no response body.",
+                "operationId": "deleteDenyListViewV2",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "site_id",
+                        "required": false,
+                        "schema": {
+                            "description": "The unique identifier of the Guest site whose deny list should be deleted. Valid sites can be retrieved with the Guest Site API. If omitted, the organization-wide deny list is deleted.",
+                            "format": "uuid",
+                            "title": "Site Id",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Delete a Guest Deny List",
+                "tags": [
+                    "Deny Lists"
+                ]
+            },
+            "get": {
+                "description": "Returns a paginated page of deny list entries for the organization, or\nfor a specific Guest site when `site_id` is provided. Continue\npaginating while the response's `cursor` field is present by passing\nit back as the `cursor` query parameter on the next request.\n\nThe response includes the most recent upload timestamp (`uploaded_at`)\nin RFC 3339 format, or `null` if no upload has occurred.",
+                "operationId": "getDenyListViewV2",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "site_id",
+                        "required": false,
+                        "schema": {
+                            "description": "Optional unique identifier of the Guest site. Valid sites can be retrieved with the Guest Site API. If omitted, the organization-wide deny list is returned.",
+                            "format": "uuid",
+                            "title": "Site Id",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Pagination cursor (base64url-encoded) for retrieving the next page of results. Omit on the first request.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "Maximum number of deny list entries to return. Default is 100, maximum is 200.",
+                            "exclusiveMinimum": true,
+                            "maximum": 200,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DenyListResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Get Guest Deny List",
+                "tags": [
+                    "Deny Lists"
+                ]
+            },
+            "post": {
+                "description": "Uploads a deny list as a multipart/form-data CSV. Send the file in the\n`file` form part. To scope the upload to a single Guest site, include\nthe site's UUID in a `site_id` form field; otherwise the upload\napplies to the organization-wide deny list.\n\nThe upload is atomic: returns 201 Created when every row was added\nsuccessfully. If any row fails validation, returns 400 Bad Request\nand the entire upload is rejected — no rows are added. The 400\nresponse's `data.base64_ascii_error_csv` field contains a\nbase64-encoded CSV of the rejected rows with an `error` column\ndescribing each failure; fix the listed rows and retry.",
+                "operationId": "postDenyListViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DenyListUploadRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DenyListUploadResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Created"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Upload a Guest Deny List",
+                "tags": [
+                    "Deny Lists"
+                ]
+            }
+        },
         "/v2/guest/guest_events": {
             "get": {
                 "description": "Returns a paginated list of Guest events and their event parts for a site within a time range.\n\nGuest events allow organizations to pre-register and manage visitors for specific events.\nSee https://help.verkada.com/guest/configuration-and-setup/guest-events for more information.",
@@ -34825,6 +35630,215 @@
                 "summary": "Get Hosts for a Site",
                 "tags": [
                     "Hosts"
+                ]
+            }
+        },
+        "/v2/guest/sites": {
+            "get": {
+                "description": "Returns a paginated list of Guest sites in an organization.",
+                "operationId": "getSiteViewV2",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Pagination cursor for retrieving the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "Maximum number of Guest sites to return. Default is 100, maximum is 200.",
+                            "exclusiveMinimum": true,
+                            "maximum": 200,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Get Guest Sites",
+                "tags": [
+                    "Sites"
+                ]
+            }
+        },
+        "/v2/guest/visits": {
+            "get": {
+                "description": "Returns a cursor-paginated list of Guest visits for a site within a time range\nof at most 24 hours.\n\nTimestamps in the request must be ISO 8601 (e.g., '2025-07-17T21:06:20Z').\nTimestamps in the response are RFC 3339 (e.g., '2025-08-04T21:51:53+00:00').",
+                "operationId": "getGuestVisitViewV2",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "site_id",
+                        "required": true,
+                        "schema": {
+                            "description": "The unique identifier of the Guest site. Valid sites can be retrieved with the Guest Site API.",
+                            "format": "uuid",
+                            "title": "Site Id",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "start_time",
+                        "required": true,
+                        "schema": {
+                            "description": "The start of the time range for requested visits in ISO 8601 format (e.g., '2025-07-17T21:06:20Z'). Must be at most 24 hours away from end_time.",
+                            "format": "date-time",
+                            "title": "Start Time",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "end_time",
+                        "required": true,
+                        "schema": {
+                            "description": "The end of the time range for requested visits in ISO 8601 format (e.g., '2025-07-17T22:06:20Z'). Must be at most 24 hours away from start_time.",
+                            "format": "date-time",
+                            "title": "End Time",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "Maximum number of items to return per page. Default is 100, maximum is 200.",
+                            "exclusiveMinimum": true,
+                            "maximum": 200,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Pagination cursor for retrieving the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VisitListResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Get Guest Visits",
+                "tags": [
+                    "Visits"
                 ]
             }
         },
