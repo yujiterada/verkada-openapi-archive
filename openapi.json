@@ -10147,7 +10147,7 @@
                             }
                         ],
                         "default": "low-res",
-                        "description": "Returns a low-resolution thumbnail if this parameter is set to 'low-res'.\nReturns a high-resolution thumbnail if this parameter is set to 'hi-res'.\nDefaults to a low-resolution thumbnail."
+                        "description": "Returns a low-resolution thumbnail if this parameter is set to 'low-res'.\nReturns a high-resolution thumbnail if this parameter is set to 'hi-res'.\nDefaults to a low-resolution thumbnail. If a high-resolution thumbnail is requested but not available, a low-resolution thumbnail is returned instead; the `X-Verkada-Resolution` response header reports which resolution was actually served."
                     }
                 },
                 "title": "LatestThumbnailRequestV2",
@@ -17445,7 +17445,7 @@
                         "type": "string"
                     },
                     "end_time": {
-                        "description": "The inclusive end of the time window to search for a thumbnail, formatted as an ISO 8601 string (e.g. '2025-07-17T22:06:20Z').\n\nIf omitted, the search covers one hour either side of `timestamp`.\n\nThe window between `start_time` and `end_time` may not exceed four hours.\n\n`start_time` and `end_time` must be specified together.\n\nNot supported when `resolution` is hi-res.",
+                        "description": "The inclusive end of the time window to search for a thumbnail, formatted as an ISO 8601 string (e.g. '2025-07-17T22:06:20Z').\n\nIf omitted, the search covers one hour either side of `timestamp`.\n\nThe window between `start_time` and `end_time` may not exceed four hours.\n\n`start_time` and `end_time` must be specified together.\n\nOnly applies if a low-resolution thumbnail is returned (either because `resolution` is 'low-res', or as a fallback when no high-resolution thumbnail is available).",
                         "title": "End Time",
                         "type": "string"
                     },
@@ -17456,10 +17456,10 @@
                             }
                         ],
                         "default": "low-res",
-                        "description": "Returns a low-resolution thumbnail if this parameter is set to 'low-res'.\nReturns a high-resolution thumbnail if this parameter is set to 'hi-res'.\n\nDefaults to a low-resolution thumbnail."
+                        "description": "Returns a low-resolution thumbnail if this parameter is set to 'low-res'.\nReturns a high-resolution thumbnail if this parameter is set to 'hi-res'.\n\nDefaults to a low-resolution thumbnail. If a high-resolution thumbnail is requested but not available for the requested timestamp, a low-resolution thumbnail is returned instead; the `X-Verkada-Resolution` response header reports which resolution was actually served."
                     },
                     "start_time": {
-                        "description": "The inclusive start of the time window to search for a thumbnail, formatted as an ISO 8601 string (e.g. '2025-07-17T20:06:20Z').\n\nIf omitted, the search covers one hour either side of `timestamp`.\n\nThe window between `start_time` and `end_time` may not exceed four hours.\n\n`start_time` and `end_time` must be specified together.\n\nNot supported when `resolution` is hi-res.",
+                        "description": "The inclusive start of the time window to search for a thumbnail, formatted as an ISO 8601 string (e.g. '2025-07-17T20:06:20Z').\n\nIf omitted, the search covers one hour either side of `timestamp`.\n\nThe window between `start_time` and `end_time` may not exceed four hours.\n\n`start_time` and `end_time` must be specified together.\n\nOnly applies if a low-resolution thumbnail is returned (either because `resolution` is 'low-res', or as a fallback when no high-resolution thumbnail is available).",
                         "title": "Start Time",
                         "type": "string"
                     },
@@ -19357,6 +19357,35 @@
                     }
                 },
                 "title": "ViewingStationDevicesResponseV2",
+                "type": "object"
+            },
+            "VisitCheckOutResponseV2": {
+                "description": "Response for checking out a Guest visit.",
+                "properties": {
+                    "sign_out_time": {
+                        "description": "Time at which the visitor was signed out, in RFC 3339 format (e.g., '2025-08-04T21:51:53+00:00').",
+                        "title": "Sign Out Time",
+                        "type": "string"
+                    },
+                    "site_id": {
+                        "description": "The unique identifier of the Guest site the visit belongs to.",
+                        "format": "uuid",
+                        "title": "Site Id",
+                        "type": "string"
+                    },
+                    "visit_id": {
+                        "description": "The unique identifier of the visit that was checked out.",
+                        "format": "uuid",
+                        "title": "Visit Id",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "visit_id",
+                    "site_id",
+                    "sign_out_time"
+                ],
+                "title": "VisitCheckOutResponseV2",
                 "type": "object"
             },
             "VisitHostResponseItemV2": {
@@ -31300,7 +31329,7 @@
         },
         "/v2/cameras/footage/thumbnails": {
             "get": {
-                "description": "Returns a low-resolution or high-resolution thumbnail from a specified\ncamera at or near a specified time.\n\nThe `timestamp` query parameter is an ISO 8601 string and defaults to\nthe current time. Defaults to low-resolution thumbnails.\n\n`start_time` and `end_time` optionally bound the search window used to find\nthe thumbnail; if omitted, the search covers one hour either side of\n`timestamp`. The window may not exceed four hours. They are not supported\nwhen `resolution` is hi-res.\n\nThe response includes an `X-Verkada-Timestamp` header with the Unix timestamp\nof the actual capture time of the frame served.",
+                "description": "Returns a low-resolution or high-resolution thumbnail from a specified\ncamera at or near a specified time.\n\nThe `timestamp` query parameter is an ISO 8601 string and defaults to\nthe current time. Defaults to low-resolution thumbnails.\n\n`start_time` and `end_time` optionally bound the search window used to find\nthe thumbnail; if omitted, the search covers one hour either side of\n`timestamp`. The window may not exceed four hours. They are not supported\nwhen `resolution` is hi-res.\n\nThe response includes an `X-Verkada-Timestamp` header with the Unix timestamp\nof the actual capture time of the frame served, and an `X-Verkada-Resolution`\nheader reporting the resolution actually served ('hi-res' or 'low-res'). If a\nhigh-resolution thumbnail was requested but not available, a low-resolution\nthumbnail is returned instead, with an `X-Verkada-Resolution-Fallback-Reason`\nheader explaining why.",
                 "operationId": "getThumbnailImageViewV2",
                 "parameters": [
                     {
@@ -31334,7 +31363,7 @@
                                 }
                             ],
                             "default": "low-res",
-                            "description": "Returns a low-resolution thumbnail if this parameter is set to 'low-res'.\nReturns a high-resolution thumbnail if this parameter is set to 'hi-res'.\n\nDefaults to a low-resolution thumbnail."
+                            "description": "Returns a low-resolution thumbnail if this parameter is set to 'low-res'.\nReturns a high-resolution thumbnail if this parameter is set to 'hi-res'.\n\nDefaults to a low-resolution thumbnail. If a high-resolution thumbnail is requested but not available for the requested timestamp, a low-resolution thumbnail is returned instead; the `X-Verkada-Resolution` response header reports which resolution was actually served."
                         }
                     },
                     {
@@ -31342,7 +31371,7 @@
                         "name": "start_time",
                         "required": false,
                         "schema": {
-                            "description": "The inclusive start of the time window to search for a thumbnail, formatted as an ISO 8601 string (e.g. '2025-07-17T20:06:20Z').\n\nIf omitted, the search covers one hour either side of `timestamp`.\n\nThe window between `start_time` and `end_time` may not exceed four hours.\n\n`start_time` and `end_time` must be specified together.\n\nNot supported when `resolution` is hi-res.",
+                            "description": "The inclusive start of the time window to search for a thumbnail, formatted as an ISO 8601 string (e.g. '2025-07-17T20:06:20Z').\n\nIf omitted, the search covers one hour either side of `timestamp`.\n\nThe window between `start_time` and `end_time` may not exceed four hours.\n\n`start_time` and `end_time` must be specified together.\n\nOnly applies if a low-resolution thumbnail is returned (either because `resolution` is 'low-res', or as a fallback when no high-resolution thumbnail is available).",
                             "title": "Start Time",
                             "type": "string"
                         }
@@ -31352,7 +31381,7 @@
                         "name": "end_time",
                         "required": false,
                         "schema": {
-                            "description": "The inclusive end of the time window to search for a thumbnail, formatted as an ISO 8601 string (e.g. '2025-07-17T22:06:20Z').\n\nIf omitted, the search covers one hour either side of `timestamp`.\n\nThe window between `start_time` and `end_time` may not exceed four hours.\n\n`start_time` and `end_time` must be specified together.\n\nNot supported when `resolution` is hi-res.",
+                            "description": "The inclusive end of the time window to search for a thumbnail, formatted as an ISO 8601 string (e.g. '2025-07-17T22:06:20Z').\n\nIf omitted, the search covers one hour either side of `timestamp`.\n\nThe window between `start_time` and `end_time` may not exceed four hours.\n\n`start_time` and `end_time` must be specified together.\n\nOnly applies if a low-resolution thumbnail is returned (either because `resolution` is 'low-res', or as a fallback when no high-resolution thumbnail is available).",
                             "title": "End Time",
                             "type": "string"
                         }
@@ -33451,7 +33480,7 @@
         },
         "/v2/cameras/{camera_id}/footage/thumbnails/latest": {
             "get": {
-                "description": "Returns the latest thumbnail from the specified camera in either low resolution\nor high resolution.\n\nThe response includes an `X-Verkada-Timestamp` header with the Unix timestamp\nof the actual capture time of the frame served.",
+                "description": "Returns the latest thumbnail from the specified camera in either low resolution\nor high resolution.\n\nThe response includes an `X-Verkada-Timestamp` header with the Unix timestamp\nof the actual capture time of the frame served, and an `X-Verkada-Resolution`\nheader reporting the resolution actually served ('hi-res' or 'low-res'). If a\nhigh-resolution thumbnail was requested but not available, a low-resolution\nthumbnail is returned instead, with an `X-Verkada-Resolution-Fallback-Reason`\nheader explaining why.",
                 "operationId": "getThumbnailLatestViewV2",
                 "parameters": [
                     {
@@ -33473,7 +33502,7 @@
                                 }
                             ],
                             "default": "low-res",
-                            "description": "Returns a low-resolution thumbnail if this parameter is set to 'low-res'.\nReturns a high-resolution thumbnail if this parameter is set to 'hi-res'.\nDefaults to a low-resolution thumbnail."
+                            "description": "Returns a low-resolution thumbnail if this parameter is set to 'low-res'.\nReturns a high-resolution thumbnail if this parameter is set to 'hi-res'.\nDefaults to a low-resolution thumbnail. If a high-resolution thumbnail is requested but not available, a low-resolution thumbnail is returned instead; the `X-Verkada-Resolution` response header reports which resolution was actually served."
                         }
                     }
                 ],
@@ -35837,6 +35866,88 @@
                     }
                 },
                 "summary": "Get Guest Visits",
+                "tags": [
+                    "Visits"
+                ]
+            }
+        },
+        "/v2/guest/visits/{visit_id}/check_out": {
+            "post": {
+                "description": "Checks out (signs out) the Guest visit identified by `visit_id`. Visit IDs can be\nretrieved with the Get Guest Visits API.\n\nChecking out a visit that is already checked out succeeds and returns the visit's\nexisting sign out time. A visit that has not been checked in yet cannot be checked\nout and returns a 409.\n\nThe sign out time in the response is RFC 3339 (e.g., '2025-08-04T21:51:53+00:00').",
+                "operationId": "postGuestVisitCheckOutViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "visit_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VisitCheckOutResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Check Out a Guest Visit",
                 "tags": [
                     "Visits"
                 ]
