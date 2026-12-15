@@ -2908,10 +2908,10 @@
                         "title": "Bucket",
                         "type": "string"
                     },
-                    "byte_range": {
+                    "byteRange": {
                         "default": "",
                         "description": "The byte range of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                        "title": "Byte Range",
+                        "title": "Byterange",
                         "type": "string"
                     },
                     "camera": {
@@ -2931,10 +2931,10 @@
                         "title": "Codec",
                         "type": "string"
                     },
-                    "data_location": {
+                    "dataLocation": {
                         "default": "",
                         "description": "The location of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                        "title": "Data Location",
+                        "title": "Datalocation",
                         "type": "string"
                     },
                     "end_time": {
@@ -2955,10 +2955,10 @@
                         "title": "Init",
                         "type": "string"
                     },
-                    "init_byte_range": {
+                    "initByteRange": {
                         "default": "",
                         "description": "The byte range of init segment.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                        "title": "Init Byte Range",
+                        "title": "Initbyterange",
                         "type": "string"
                     },
                     "iv": {
@@ -2972,10 +2972,10 @@
                         "title": "Jwt",
                         "type": "string"
                     },
-                    "key_name": {
+                    "keyname": {
                         "default": "",
                         "description": "The key name of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                        "title": "Key Name",
+                        "title": "Keyname",
                         "type": "string"
                     },
                     "offset": {
@@ -3007,10 +3007,10 @@
                         "title": "Source",
                         "type": "string"
                     },
-                    "source_encrypted": {
+                    "sourceEncrypted": {
                         "default": "",
                         "description": "The encryption state of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                        "title": "Source Encrypted",
+                        "title": "Sourceencrypted",
                         "type": "string"
                     },
                     "start_time": {
@@ -3025,10 +3025,10 @@
                         "title": "Start Ts",
                         "type": "string"
                     },
-                    "stream_id": {
+                    "streamId": {
                         "default": "",
                         "description": "The stream identifier of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                        "title": "Stream Id",
+                        "title": "Streamid",
                         "type": "string"
                     },
                     "transcode": {
@@ -3067,10 +3067,10 @@
                         "title": "Bucket",
                         "type": "string"
                     },
-                    "byte_range": {
+                    "byteRange": {
                         "default": "",
                         "description": "The byte range of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                        "title": "Byte Range",
+                        "title": "Byterange",
                         "type": "string"
                     },
                     "camera": {
@@ -3093,10 +3093,10 @@
                         "default": "hevc",
                         "description": "The codec used for the video stream.\nEither <code>hevc</code> or <code>h264</code>.\n\nDefault: <code>hevc</code>"
                     },
-                    "data_location": {
+                    "dataLocation": {
                         "default": "",
                         "description": "The location of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                        "title": "Data Location",
+                        "title": "Datalocation",
                         "type": "string"
                     },
                     "end_time": {
@@ -3117,10 +3117,10 @@
                         "title": "Init",
                         "type": "string"
                     },
-                    "init_byte_range": {
+                    "initByteRange": {
                         "default": "",
                         "description": "The byte range of the init segment.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                        "title": "Init Byte Range",
+                        "title": "Initbyterange",
                         "type": "string"
                     },
                     "iv": {
@@ -3134,10 +3134,10 @@
                         "title": "Jwt",
                         "type": "string"
                     },
-                    "key_name": {
+                    "keyname": {
                         "default": "",
                         "description": "The key name of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                        "title": "Key Name",
+                        "title": "Keyname",
                         "type": "string"
                     },
                     "offset": {
@@ -3172,10 +3172,10 @@
                         "title": "Source",
                         "type": "string"
                     },
-                    "source_encrypted": {
+                    "sourceEncrypted": {
                         "default": "",
                         "description": "The encryption state of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                        "title": "Source Encrypted",
+                        "title": "Sourceencrypted",
                         "type": "string"
                     },
                     "start_time": {
@@ -3190,10 +3190,10 @@
                         "title": "Start Ts",
                         "type": "string"
                     },
-                    "stream_id": {
+                    "streamId": {
                         "default": "",
                         "description": "The stream identifier of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                        "title": "Stream Id",
+                        "title": "Streamid",
                         "type": "string"
                     },
                     "transcode": {
@@ -3539,6 +3539,11 @@
             "CameraInfoRequestV2": {
                 "description": "Query parameters for listing cameras.",
                 "properties": {
+                    "camera_id": {
+                        "description": "One or multiple comma separated camera identifiers, at most 100. Only these cameras are returned, all in one response with no cursor. Identifiers that match no camera in the organization are left out of the response rather than returning an error. Cannot be combined with site_id.",
+                        "title": "Camera Id",
+                        "type": "string"
+                    },
                     "cursor": {
                         "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
                         "title": "Cursor",
@@ -18516,11 +18521,11 @@
                 "description": "Request body for creating several video tagging events at once.",
                 "properties": {
                     "items": {
-                        "description": "The events to create. At most 100 per request.",
+                        "description": "The events to create. At most 1000 per request.",
                         "items": {
                             "$ref": "#/components/schemas/VideoTaggingEventPostBodyRequestV2"
                         },
-                        "maxItems": 100,
+                        "maxItems": 1000,
                         "minItems": 1,
                         "title": "Items",
                         "type": "array"
@@ -20180,7 +20185,7 @@
     },
     "info": {
         "title": "Verkada API",
-        "version": "v1"
+        "version": "v2"
     },
     "openapi": "3.0.3",
     "paths": {
@@ -25615,12 +25620,12 @@
                     },
                     {
                         "in": "query",
-                        "name": "source_encrypted",
+                        "name": "sourceEncrypted",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The encryption state of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                            "title": "Source Encrypted",
+                            "title": "Sourceencrypted",
                             "type": "string"
                         }
                     },
@@ -25681,34 +25686,34 @@
                     },
                     {
                         "in": "query",
-                        "name": "data_location",
+                        "name": "dataLocation",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The location of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                            "title": "Data Location",
+                            "title": "Datalocation",
                             "type": "string"
                         }
                     },
                     {
                         "in": "query",
-                        "name": "byte_range",
+                        "name": "byteRange",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The byte range of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                            "title": "Byte Range",
+                            "title": "Byterange",
                             "type": "string"
                         }
                     },
                     {
                         "in": "query",
-                        "name": "init_byte_range",
+                        "name": "initByteRange",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The byte range of init segment.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                            "title": "Init Byte Range",
+                            "title": "Initbyterange",
                             "type": "string"
                         }
                     },
@@ -25725,12 +25730,12 @@
                     },
                     {
                         "in": "query",
-                        "name": "key_name",
+                        "name": "keyname",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The key name of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                            "title": "Key Name",
+                            "title": "Keyname",
                             "type": "string"
                         }
                     },
@@ -25747,12 +25752,12 @@
                     },
                     {
                         "in": "query",
-                        "name": "stream_id",
+                        "name": "streamId",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The stream identifier of video segments.\nThe API User should not have to manually specify this parameter. It should be pre-loaded in the URLs contained in the HLS playlist file.",
-                            "title": "Stream Id",
+                            "title": "Streamid",
                             "type": "string"
                         }
                     }
@@ -29160,7 +29165,7 @@
         },
         "/v2/access/scenarios": {
             "get": {
-                "description": "Returns a paginated list of access scenarios (lockdowns) for the organization.\nResults can be filtered by scenario IDs, site IDs, and scenario types. The\nresponse always includes a `cursor` field; pass it back to fetch the next page,\nor expect `null` when no more pages remain. The filter set should remain stable\nacross pages; changing filters mid-pagination may skip or repeat items.\n\nGranular API keys scoped to specific access sites only see scenarios in those\nsites; requesting `site_ids` outside the token's scope returns 403. Legacy\nAPI keys are organization-wide and bypass the site filter.",
+                "description": "Returns a paginated list of access scenarios (lockdowns) for the organization.\nResults can be filtered by scenario IDs, site IDs, and scenario types. The\nresponse always includes a `cursor` field; pass it back to fetch the next page,\nor expect `null` when no more pages remain. The filter set should remain stable\nacross pages; changing filters mid-pagination may skip or repeat items.\n\nRequires an API key with \"Read\" or \"Read/Write\" permission for either\n\"Access Control\" or \"Access Scenario Management\" endpoints. \"Access Control\"\nkeys see scenarios in every site. \"Access Scenario Management\" keys see only\nscenarios in the sites selected for the key; requesting `site_ids` outside\nthose sites returns 403.",
                 "operationId": "getScenariosListViewV2",
                 "parameters": [
                     {
@@ -29257,7 +29262,7 @@
         },
         "/v2/access/scenarios/{scenario_id}/activate": {
             "post": {
-                "description": "Activates the access scenario identified by `scenario_id`. Activating an\nalready-active scenario is a no-op for the underlying lockdown engine.\n\nGranular API keys scoped to specific access sites can only activate\nscenarios fully within those sites; a scenario that touches any\ninaccessible site is rejected with 403. Legacy API keys are\norganization-wide.",
+                "description": "Activates the access scenario identified by `scenario_id`. Activating an\nalready-active scenario is a no-op for the underlying lockdown engine.\n\nRequires an API key with \"Read/Write\" permission for \"Access Scenario\nManagement\" endpoints, and Manage via API must be enabled for scenarios in\nyour organization. The key can only activate scenarios whose sites are all\nselected for it; a scenario that touches any other site is rejected with 403.",
                 "operationId": "postScenariosActivateViewV2",
                 "parameters": [
                     {
@@ -29299,7 +29304,7 @@
         },
         "/v2/access/scenarios/{scenario_id}/release": {
             "post": {
-                "description": "Releases the access scenario identified by `scenario_id`. Releasing an\ninactive scenario is a no-op for the underlying lockdown engine.\n\nGranular API keys scoped to specific access sites can only release\nscenarios fully within those sites; a scenario that touches any\ninaccessible site is rejected with 403. Legacy API keys are\norganization-wide.",
+                "description": "Releases the access scenario identified by `scenario_id`. Releasing an\ninactive scenario is a no-op for the underlying lockdown engine.\n\nRequires an API key with \"Read/Write\" permission for \"Access Scenario\nManagement\" endpoints, and Manage via API must be enabled for scenarios in\nyour organization. The key can only release scenarios whose sites are all\nselected for it; a scenario that touches any other site is rejected with 403.",
                 "operationId": "postScenariosReleaseViewV2",
                 "parameters": [
                     {
@@ -30778,6 +30783,647 @@
                 ]
             }
         },
+        "/v2/alarms/alarms": {
+            "get": {
+                "description": "Returns alarms across an organization, newest first. Filter with `site_id`,\n`status`, `start_time` and `end_time`.\n\nDuress alarms indicate a coerced disarm and should be treated as the highest\npriority.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+                "operationId": "getProtectAlarmListViewV2",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "The maximum number of results returned in a single response. Default is 100. Max is 200.",
+                            "exclusiveMinimum": true,
+                            "maximum": 200,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "site_id",
+                        "required": false,
+                        "schema": {
+                            "description": "Return only the alarms for this site. Omit to return alarms across every site in the organization.",
+                            "format": "uuid",
+                            "title": "Site Id",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "required": false,
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/components/schemas/AlarmStatus"
+                                }
+                            ],
+                            "description": "Return only the alarms in this state. Omit to return both active and resolved alarms."
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "start_time",
+                        "required": false,
+                        "schema": {
+                            "description": "Return only alarms triggered at or after this time. An ISO 8601 timestamp including a timezone offset (e.g. 2026-07-01T00:00:00Z).",
+                            "title": "Start Time",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "end_time",
+                        "required": false,
+                        "schema": {
+                            "description": "Return only alarms triggered at or before this time. An ISO 8601 timestamp including a timezone offset (e.g. 2026-07-31T00:00:00Z).",
+                            "title": "End Time",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "include_test_alarms",
+                        "required": false,
+                        "schema": {
+                            "default": false,
+                            "description": "Include alarms raised while the site was in Alarm Test Mode. These are excluded by default.",
+                            "title": "Include Test Alarms",
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProtectAlarmListResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "List Alarms",
+                "tags": [
+                    "Alarms"
+                ]
+            }
+        },
+        "/v2/alarms/alarms/{alarm_id}": {
+            "get": {
+                "description": "Returns a single alarm.\n\nOnce the alarm has been resolved, `resolved_at`, `resolution_source` and\n`resolved_by_actor` describe how it was resolved.",
+                "operationId": "getProtectAlarmViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "alarm_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProtectAlarmV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "Get Alarm",
+                "tags": [
+                    "Alarms"
+                ]
+            }
+        },
+        "/v2/alarms/sites": {
+            "get": {
+                "description": "Returns the alarm sites in an organization.\n\nEach item includes the site's identifier, name, timezone, and street address.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+                "operationId": "getProtectSiteListViewV2",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "The maximum number of results returned in a single response. Default is 100. Max is 200.",
+                            "exclusiveMinimum": true,
+                            "maximum": 200,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProtectSiteListResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "List Sites",
+                "tags": [
+                    "Sites"
+                ]
+            }
+        },
+        "/v2/alarms/sites/{site_id}": {
+            "get": {
+                "description": "Returns a single alarm site.\n\nResponds with 404 if the site does not exist or does not belong to the\norganization the API key is scoped to.",
+                "operationId": "getProtectSiteViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "site_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProtectSiteV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "Get Site",
+                "tags": [
+                    "Sites"
+                ]
+            }
+        },
+        "/v2/alarms/sites/{site_id}/devices": {
+            "get": {
+                "description": "Returns the alarm panel and sensors at a site. Pass `partition_id` to return\nonly the devices assigned to one partition.\n\nDevice health is reported by the alarm panel. A health field is null when the\npanel has not reported it, which does not mean the device is healthy.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+                "operationId": "getProtectDeviceListViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "site_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "The maximum number of results returned in a single response. Default is 100. Max is 200.",
+                            "exclusiveMinimum": true,
+                            "maximum": 200,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "partition_id",
+                        "required": false,
+                        "schema": {
+                            "description": "Return only the devices assigned to this partition. Omit to return every device at the site.",
+                            "format": "uuid",
+                            "title": "Partition Id",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProtectDeviceListResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "List Devices",
+                "tags": [
+                    "Devices"
+                ]
+            }
+        },
+        "/v2/alarms/sites/{site_id}/partitions": {
+            "get": {
+                "description": "Returns the partitions at an alarm site, with each partition's current arm\nstate.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+                "operationId": "getProtectPartitionListViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "site_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "The maximum number of results returned in a single response. Default is 100. Max is 200.",
+                            "exclusiveMinimum": true,
+                            "maximum": 200,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProtectPartitionListResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "List Partitions",
+                "tags": [
+                    "Partitions"
+                ]
+            }
+        },
+        "/v2/alarms/sites/{site_id}/partitions/{partition_id}": {
+            "get": {
+                "description": "Returns a single partition, including whether it is currently armed and\nwhether it is always armed.\n\nA panel partition's arm state is held by the alarm panel rather than in the\ncloud, so `state_as_of` reports when the returned state was last observed. A\ncamera partition's state is held in the cloud, and its `state_as_of` is null.",
+                "operationId": "getProtectPartitionViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "site_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "partition_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProtectPartitionV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "Get Partition",
+                "tags": [
+                    "Partitions"
+                ]
+            }
+        },
+        "/v2/alarms/sites/{site_id}/response_contacts": {
+            "get": {
+                "description": "Returns the people contacted when an alarm is raised at a site, ordered by\n`contact_sequence`. Lower sequence numbers are contacted first.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+                "operationId": "getProtectResponseContactListViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "site_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 100,
+                            "description": "The maximum number of results returned in a single response. Default is 100. Max is 200.",
+                            "exclusiveMinimum": true,
+                            "maximum": 200,
+                            "minimum": 0,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "cursor",
+                        "required": false,
+                        "schema": {
+                            "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
+                            "title": "Cursor",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProtectResponseContactListResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "List Response Contacts",
+                "tags": [
+                    "Response Plan"
+                ]
+            }
+        },
         "/v2/analytics/cameras/{camera_id}/mqtt_configs": {
             "get": {
                 "description": "Returns the MQTT broker configuration currently set for a camera's Object Position Events.\n\nThe configured password is never returned in the response.",
@@ -31068,7 +31714,7 @@
         },
         "/v2/cameras": {
             "get": {
-                "description": "Returns details for cameras in the organization, paginated.\n\nEach item includes the camera's name, site, location, model, serial number,\ncamera ID, MAC address, local IP, device and cloud retention, the date the\ncamera was added, firmware update status, camera status, location latitude,\nlongitude and angle (in degrees), and analytics flags.\n\nPass `site_id` to return only cameras at one or more sites, including cameras\nin their sub-sites. Use Get Camera Sites to look up site ids.\n\nContinue paginating while the response includes a `cursor` value.",
+                "description": "Returns details for cameras in the organization, paginated.\n\nEach item includes the camera's name, site, location, model, serial number,\ncamera ID, MAC address, local IP, device and cloud retention, the date the\ncamera was added, firmware update status, camera status, location latitude,\nlongitude and angle (in degrees), and analytics flags.\n\nPass `site_id` to return only cameras at one or more sites, including cameras\nin their sub-sites. Use Get Camera Sites to look up site ids.\n\nPass `camera_id` to return only specific cameras, up to 100 per request.\nAll matches come back in one response, with no cursor.\n\nContinue paginating while the response includes a `cursor` value.",
                 "operationId": "getCameraInfoViewV2",
                 "parameters": [
                     {
@@ -31102,6 +31748,16 @@
                         "schema": {
                             "description": "One or multiple comma separated site identifiers, as returned by Get Camera Sites. Only cameras at those sites are returned, including cameras in their sub-sites. Omit to return every camera in the organization.",
                             "title": "Site Id",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "camera_id",
+                        "required": false,
+                        "schema": {
+                            "description": "One or multiple comma separated camera identifiers, at most 100. Only these cameras are returned, all in one response with no cursor. Identifiers that match no camera in the organization are left out of the response rather than returning an error. Cannot be combined with site_id.",
+                            "title": "Camera Id",
                             "type": "string"
                         }
                     }
@@ -31332,12 +31988,12 @@
                     },
                     {
                         "in": "query",
-                        "name": "source_encrypted",
+                        "name": "sourceEncrypted",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The encryption state of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                            "title": "Source Encrypted",
+                            "title": "Sourceencrypted",
                             "type": "string"
                         }
                     },
@@ -31398,34 +32054,34 @@
                     },
                     {
                         "in": "query",
-                        "name": "data_location",
+                        "name": "dataLocation",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The location of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                            "title": "Data Location",
+                            "title": "Datalocation",
                             "type": "string"
                         }
                     },
                     {
                         "in": "query",
-                        "name": "byte_range",
+                        "name": "byteRange",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The byte range of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                            "title": "Byte Range",
+                            "title": "Byterange",
                             "type": "string"
                         }
                     },
                     {
                         "in": "query",
-                        "name": "init_byte_range",
+                        "name": "initByteRange",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The byte range of the init segment.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                            "title": "Init Byte Range",
+                            "title": "Initbyterange",
                             "type": "string"
                         }
                     },
@@ -31442,12 +32098,12 @@
                     },
                     {
                         "in": "query",
-                        "name": "key_name",
+                        "name": "keyname",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The key name of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                            "title": "Key Name",
+                            "title": "Keyname",
                             "type": "string"
                         }
                     },
@@ -31464,12 +32120,12 @@
                     },
                     {
                         "in": "query",
-                        "name": "stream_id",
+                        "name": "streamId",
                         "required": false,
                         "schema": {
                             "default": "",
                             "description": "The stream identifier of the video segments.\nThe API user should not have to specify this parameter. It is pre-loaded into the URLs contained in the HLS playlist file.",
-                            "title": "Stream Id",
+                            "title": "Streamid",
                             "type": "string"
                         }
                     }
@@ -31999,7 +32655,7 @@
         },
         "/v2/cameras/helix/events/batch": {
             "post": {
-                "description": "Accepts up to 100 events under the `items` key and returns HTTP 202\nAccepted with the created events, in the same order, each with its\n`event_id`. If any event is invalid the request fails and no event is\ncreated, and when the request has more than one event the error names\nthe failing one by its position as `items[N]`.\nIf the request fails with a server error, some of the events\nmay already have been created, so retrying it can create duplicates.\nThe events are stored asynchronously, so it may take a moment before\nthey can be retrieved, updated, deleted or found by search.",
+                "description": "Accepts up to 1000 events under the `items` key and returns HTTP 202\nAccepted with the created events, in the same order, each with its\n`event_id`. If any event is invalid the request fails and no event is\ncreated, and when the request has more than one event the error names\nthe failing one by its position as `items[N]`.\nIf the request fails with a server error, some of the events\nmay already have been created, so retrying it can create duplicates.\nThe events are stored asynchronously, so it may take a moment before\nthey can be retrieved, updated, deleted or found by search.",
                 "operationId": "postVideoTaggingEventBatchViewV2",
                 "parameters": [],
                 "requestBody": {
