@@ -1558,6 +1558,254 @@
         "title": "ApprovedListsResponse",
         "type": "object"
       },
+      "ArmDisarmActorType": {
+        "description": "Who or what armed or disarmed the partition.",
+        "enum": [
+          "user",
+          "schedule",
+          "smart_schedule",
+          "anonymous",
+          "agent",
+          "api_key",
+          "unspecified"
+        ],
+        "title": "ArmDisarmActorType",
+        "type": "string"
+      },
+      "ArmDisarmCredentialType": {
+        "description": "The credential presented to arm or disarm.",
+        "enum": [
+          "alarms_keycode",
+          "access_keycode",
+          "access_keycard",
+          "access_cloud",
+          "access_license_plate",
+          "access_ble",
+          "access_mfa",
+          "access_apple_wallet",
+          "access_android_nfc",
+          "access_face",
+          "access_qr_code",
+          "unspecified"
+        ],
+        "title": "ArmDisarmCredentialType",
+        "type": "string"
+      },
+      "ArmDisarmEventListQueryV2": {
+        "description": "Query parameters for listing arm/disarm events.\n\nResults are ordered newest first.",
+        "properties": {
+          "cursor": {
+            "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "end_time": {
+            "description": "Return only events at or before this time. An ISO 8601 timestamp including a timezone offset (e.g. 2026-07-31T00:00:00Z). Must not be before `start_time`.",
+            "title": "End Time",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "description": "The maximum number of results returned in a single response. Default is 100. Max is 200.",
+            "exclusiveMinimum": true,
+            "maximum": 200,
+            "minimum": 0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "site_id": {
+            "description": "Return only the events for this site. Omit to return events across every site in the organization.",
+            "format": "uuid",
+            "title": "Site Id",
+            "type": "string"
+          },
+          "start_time": {
+            "description": "Return only events at or after this time. An ISO 8601 timestamp including a timezone offset (e.g. 2026-07-01T00:00:00Z).",
+            "title": "Start Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_time",
+          "end_time"
+        ],
+        "title": "ArmDisarmEventListQueryV2",
+        "type": "object"
+      },
+      "ArmDisarmEventListResponseV2": {
+        "additionalProperties": false,
+        "description": "Response schema for listing arm/disarm events.",
+        "example": {
+          "cursor": null,
+          "items": [
+            {
+              "actor_id": null,
+              "actor_name": "Night Manager",
+              "actor_type": "anonymous",
+              "credential_type": "alarms_keycode",
+              "event_id": "0d7a2e64-3f5b-4c1e-9a8d-7b6c5d4e3f21",
+              "event_type": "disarm",
+              "occurred_at": "2026-07-28T02:14:09Z",
+              "partition_id": "1b9f4a52-0c1e-4a1d-9d3a-2b1a5f6e7c80",
+              "partition_name": "Warehouse",
+              "site_id": "6a6ddb70-be76-423d-8ee0-71fced3c03a4",
+              "site_name": "San Mateo HQ",
+              "site_timezone": "America/Los_Angeles",
+              "source_id": "3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
+              "source_name": "Lobby Keypad",
+              "source_type": "keypad"
+            }
+          ]
+        },
+        "properties": {
+          "cursor": {
+            "description": "Pagination cursor for the next page of results. Null if there are no more pages.",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "items": {
+            "description": "A list of arm/disarm events, ordered newest first.",
+            "items": {
+              "$ref": "#/components/schemas/ArmDisarmEventV2"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "title": "ArmDisarmEventListResponseV2",
+        "type": "object"
+      },
+      "ArmDisarmEventType": {
+        "description": "Whether the partition was armed or disarmed.",
+        "enum": [
+          "arm",
+          "disarm",
+          "unspecified"
+        ],
+        "title": "ArmDisarmEventType",
+        "type": "string"
+      },
+      "ArmDisarmEventV2": {
+        "additionalProperties": false,
+        "description": "A single arm or disarm of a partition.",
+        "properties": {
+          "actor_id": {
+            "description": "The identifier of the actor, such as the user or API key. Null when there is none, as for a schedule.",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "actor_name": {
+            "description": "The display name of the user, keycode or API key that acted.",
+            "title": "Actor Name",
+            "type": "string"
+          },
+          "actor_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ArmDisarmActorType"
+              }
+            ],
+            "description": "Who or what armed or disarmed the partition."
+          },
+          "credential_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ArmDisarmCredentialType"
+              }
+            ],
+            "description": "The credential presented. Null when none was."
+          },
+          "event_id": {
+            "description": "The unique identifier of the event.",
+            "format": "uuid",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ArmDisarmEventType"
+              }
+            ],
+            "description": "Whether the partition was armed or disarmed."
+          },
+          "occurred_at": {
+            "description": "RFC 3339 timestamp of when the event occurred.",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "partition_id": {
+            "description": "The identifier of the partition that was armed or disarmed.",
+            "format": "uuid",
+            "title": "Partition Id",
+            "type": "string"
+          },
+          "partition_name": {
+            "description": "The name of the partition.",
+            "title": "Partition Name",
+            "type": "string"
+          },
+          "site_id": {
+            "description": "The identifier of the site.",
+            "format": "uuid",
+            "title": "Site Id",
+            "type": "string"
+          },
+          "site_name": {
+            "description": "The name of the site.",
+            "title": "Site Name",
+            "type": "string"
+          },
+          "site_timezone": {
+            "description": "The site's IANA timezone (e.g. America/Los_Angeles), for reading `occurred_at` in local time.",
+            "title": "Site Timezone",
+            "type": "string"
+          },
+          "source_id": {
+            "description": "The identifier of the source: the keypad or door for `keypad` and `access_door`, the alarm for `agent` and `api`.",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "source_name": {
+            "description": "The name of the keypad or door, for `keypad` and `access_door`.",
+            "title": "Source Name",
+            "type": "string"
+          },
+          "source_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ArmDisarmSourceType"
+              }
+            ],
+            "description": "Where the arm or disarm came from. Null when unrecorded."
+          }
+        },
+        "required": [
+          "event_id",
+          "occurred_at",
+          "site_id",
+          "partition_id",
+          "event_type",
+          "actor_type"
+        ],
+        "title": "ArmDisarmEventV2",
+        "type": "object"
+      },
+      "ArmDisarmSourceType": {
+        "description": "Where the arm or disarm came from.",
+        "enum": [
+          "command",
+          "alarms_app",
+          "keypad",
+          "access_door",
+          "agent",
+          "sms",
+          "api",
+          "unspecified"
+        ],
+        "title": "ArmDisarmSourceType",
+        "type": "string"
+      },
       "AttributeFilter": {
         "properties": {
           "attribute_key": {
@@ -31639,7 +31887,7 @@
     },
     "/v2/alarms/alarms": {
       "get": {
-        "description": "Returns alarms across an organization, newest first. Filter with `site_id`,\n`status`, `start_time` and `end_time`.\n\nDuress alarms indicate a coerced disarm and should be treated as the highest\npriority.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+        "description": "Returns alarms across an organization, newest first. Filter with `site_id`,\n`status`, `start_time` and `end_time`.\n\nAlarms at every response level are returned, from self-monitored to immediate\ndispatch; `response_level` says which applied. Alarms raised in Alarm Test Mode\nare excluded unless `include_test_alarms` is true.\n\n`start_time` and `end_time` must include a timezone offset. To query a site's\nlocal time, use the offset of the site's `timezone` from List Sites rather\nthan `Z`.\n\nDuress alarms indicate a coerced disarm and should be treated as the highest\npriority.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
         "operationId": "getProtectAlarmListViewV2",
         "parameters": [
           {
@@ -31777,7 +32025,7 @@
     },
     "/v2/alarms/alarms/{alarm_id}": {
       "get": {
-        "description": "Returns a single alarm.\n\nOnce the alarm has been resolved, `resolved_at`, `resolution_source` and\n`resolved_by_actor` describe how it was resolved.",
+        "description": "Returns a single alarm.\n\nOnce the alarm has been resolved, `resolved_at`, `resolution_source` and\n`resolved_by_actor` describe how it was resolved.\n\n`trigger_device_id` is the device that raised the alarm. List Devices for the\nalarm's site gives its name.",
         "operationId": "getProtectAlarmViewV2",
         "parameters": [
           {
@@ -31833,9 +32081,123 @@
         ]
       }
     },
+    "/v2/alarms/arm_disarm_events": {
+      "get": {
+        "description": "Returns every time a partition was armed or disarmed in a time window, newest\nfirst, with who did it and how: the user, keycode, schedule or API key, the\ncredential presented, and the keypad or door used.\n\n`start_time` and `end_time` are required. Filter to one site with `site_id`;\n`site_timezone` on each event gives the site's local time.\n\nResults are paginated. Use the `cursor` from the response to fetch the next page.",
+        "operationId": "getProtectArmDisarmEventListViewV2",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "description": "The maximum number of results returned in a single response. Default is 100. Max is 200.",
+              "exclusiveMinimum": true,
+              "maximum": 200,
+              "minimum": 0,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
+              "title": "Cursor",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "site_id",
+            "required": false,
+            "schema": {
+              "description": "Return only the events for this site. Omit to return events across every site in the organization.",
+              "format": "uuid",
+              "title": "Site Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_time",
+            "required": true,
+            "schema": {
+              "description": "Return only events at or after this time. An ISO 8601 timestamp including a timezone offset (e.g. 2026-07-01T00:00:00Z).",
+              "title": "Start Time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_time",
+            "required": true,
+            "schema": {
+              "description": "Return only events at or before this time. An ISO 8601 timestamp including a timezone offset (e.g. 2026-07-31T00:00:00Z). Must not be before `start_time`.",
+              "title": "End Time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArmDisarmEventListResponseV2"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          }
+        },
+        "summary": "List Arm/Disarm Events",
+        "tags": [
+          "Alarms"
+        ],
+        "security": [
+          {
+            "ApiToken": []
+          }
+        ]
+      }
+    },
     "/v2/alarms/sites": {
       "get": {
-        "description": "Returns the alarm sites in an organization.\n\nEach item includes the site's identifier, name, timezone, and street address.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+        "description": "Returns the alarm sites in an organization.\n\nEach item includes the site's identifier, name, timezone, and street address.\nThe other Alarms endpoints take this `site_id`, and `timezone` gives the offset\nto use for times in the site's local time.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
         "operationId": "getProtectSiteListViewV2",
         "parameters": [
           {
@@ -32069,7 +32431,7 @@
     },
     "/v2/alarms/sites/{site_id}/partitions": {
       "get": {
-        "description": "Returns the partitions at an alarm site, with each partition's current arm\nstate.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+        "description": "Returns the partitions at an alarm site, with each partition's current arm\nstate.\n\nA partition is an independently armed area of a site, such as \"Warehouse\" or\n\"Office\". A panel partition's `state_as_of` is when the panel last reported its\nstate; a camera partition's is null.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
         "operationId": "getProtectPartitionListViewV2",
         "parameters": [
           {
@@ -32161,7 +32523,7 @@
     },
     "/v2/alarms/sites/{site_id}/partitions/{partition_id}": {
       "get": {
-        "description": "Returns a single partition, including whether it is currently armed and\nwhether it is always armed.\n\nA panel partition's arm state is held by the alarm panel rather than in the\ncloud, so `state_as_of` reports when the returned state was last observed. A\ncamera partition's state is held in the cloud, and its `state_as_of` is null.",
+        "description": "Returns a single partition, including whether it is currently armed and\nwhether it is always armed.\n\nA panel partition's arm state is held by the alarm panel rather than in the\ncloud, so `state_as_of` reports when the returned state was last observed, and\nthe state may be stale if the panel is offline. A camera partition's state is\nheld in the cloud, and its `state_as_of` is null.",
         "operationId": "getProtectPartitionViewV2",
         "parameters": [
           {
@@ -32228,7 +32590,7 @@
     },
     "/v2/alarms/sites/{site_id}/response_contacts": {
       "get": {
-        "description": "Returns the people contacted when an alarm is raised at a site, ordered by\n`contact_sequence`. Lower sequence numbers are contacted first.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
+        "description": "Returns the people contacted when an alarm is raised at a site, ordered by\n`contact_sequence`. Lower sequence numbers are contacted first. Deactivated\ncontacts are not returned.\n\nResults are paginated. Use the `cursor` from the response to fetch the\nnext page.",
         "operationId": "getProtectResponseContactListViewV2",
         "parameters": [
           {
