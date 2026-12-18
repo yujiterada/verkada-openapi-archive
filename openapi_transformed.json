@@ -8722,6 +8722,8 @@
           "PUBLIC_API_INTERCOM_READ_WRITE",
           "PUBLIC_API_EVENTS_READ",
           "PUBLIC_API_EVENTS_READ_WRITE",
+          "PUBLIC_API_SPEAKERS_READ",
+          "PUBLIC_API_SPEAKERS_READ_WRITE",
           "PUBLIC_API_CAMERA_AUDIO",
           "STREAM_VIEWER",
           "LIVE_ONLY_VIEWER"
@@ -28439,7 +28441,7 @@
     },
     "/v2/access/doors": {
       "get": {
-        "description": "Retrieves a paginated list of doors in the organization. The response can optionally\nbe filtered to doors within sites with the requested `site_ids` or to the specific\ndoors represented by the specified `door_ids`. Only one of `site_ids` or `door_ids`\ncan be used to filter the response for a single request (not both).\n\n### Pagination\n\nThis endpoint uses cursor-based pagination:\n- **`limit`**: Number of doors to return per page (1-1000, default 100).\n- **`cursor`**: Pagination cursor returned by a previous response.\n- Continue paginating while the response contains a non-null `cursor`.\n\n### Examples\n\nGet all doors in the organization:\n```\nGET /v2/access/doors\n```\n\nFilter by site:\n```\nGET /v2/access/doors?site_ids=<site_uuid>\n```\n\nFilter by specific doors:\n```\nGET /v2/access/doors?door_ids=<door_uuid_1>,<door_uuid_2>\n```\n\nPaginate:\n```\nGET /v2/access/doors?limit=50\nGET /v2/access/doors?limit=50&cursor=<cursor_from_previous_response>\n```",
+        "description": "Retrieves a paginated list of doors in the organization. The response can optionally\nbe filtered to doors within sites with the requested `site_ids` or to the specific\ndoors represented by the specified `door_ids`. Only one of `site_ids` or `door_ids`\ncan be used to filter the response for a single request (not both).\n\nA request authenticated with a user token returns only the doors on access\ncontrollers that the user may view, and returns `403` when the user may view none.\nElevator floor doors are not returned for a user token. For a user token `timezone`\nis the timezone set on the door itself and is `null` when the door has none; for an\nAPI key it falls back to the timezone of the door's access controller.\n\n### Pagination\n\nThis endpoint uses cursor-based pagination:\n- **`limit`**: Number of doors to return per page (1-1000, default 100).\n- **`cursor`**: Pagination cursor returned by a previous response.\n- Continue paginating while the response contains a non-null `cursor`.\n\n### Examples\n\nGet all doors in the organization:\n```\nGET /v2/access/doors\n```\n\nFilter by site:\n```\nGET /v2/access/doors?site_ids=<site_uuid>\n```\n\nFilter by specific doors:\n```\nGET /v2/access/doors?door_ids=<door_uuid_1>,<door_uuid_2>\n```\n\nPaginate:\n```\nGET /v2/access/doors?limit=50\nGET /v2/access/doors?limit=50&cursor=<cursor_from_previous_response>\n```",
         "operationId": "getAccessDoorsViewV2",
         "parameters": [
           {
@@ -28527,6 +28529,16 @@
               }
             },
             "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Service Unavailable"
           }
         },
         "summary": "Get Doors",
@@ -32081,6 +32093,103 @@
         ]
       }
     },
+    "/v2/alarms/alarms/{alarm_id}/resolve": {
+      "post": {
+        "description": "Resolves an alarm and returns it in its resolved state.\n\nThe resolution is recorded with a `resolution_source` of `api` and the `actor`\nsupplied in the request body.\n\nSet `disarm` to also disarm the partitions the alarm tripped.\n\nResponds with 409 if the alarm has already been resolved, and with 422 if the\nalarm cannot be resolved through the API, as is the case for fire alarms. A 409\non a retry means the alarm is already resolved.",
+        "operationId": "postProtectAlarmResolveViewV2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "alarm_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlarmResolveRequestV2"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProtectAlarmV2"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          }
+        },
+        "summary": "Resolve Alarm",
+        "tags": [
+          "Alarms"
+        ],
+        "security": [
+          {
+            "ApiToken": []
+          }
+        ]
+      }
+    },
     "/v2/alarms/arm_disarm_events": {
       "get": {
         "description": "Returns every time a partition was armed or disarmed in a time window, newest\nfirst, with who did it and how: the user, keycode, schedule or API key, the\ncredential presented, and the keypad or door used.\n\n`start_time` and `end_time` are required. Filter to one site with `site_id`;\n`site_timezone` on each event gives the site's local time.\n\nResults are paginated. Use the `cursor` from the response to fetch the next page.",
@@ -32578,6 +32687,244 @@
           }
         },
         "summary": "Get Partition",
+        "tags": [
+          "Partitions"
+        ],
+        "security": [
+          {
+            "ApiToken": []
+          }
+        ]
+      }
+    },
+    "/v2/alarms/sites/{site_id}/partitions/{partition_id}/arm": {
+      "post": {
+        "description": "Requests that a partition be armed. A 202 means the request was accepted, not\nthat the partition is armed. Arming completes asynchronously, after any exit\ndelay. Read `GET /v2/alarms/sites/{site_id}/partitions/{partition_id}` to see\nthe state.\n\nA camera partition can pass through an exit delay and reads as `disarmed` until\nit is armed. A panel partition's `state` comes from the latest recorded event;\nsee `state_as_of`.\n\nResponds with 409 if the partition's alarm system has no hub, if the hub has not\nyet received the partition, or if the alarm panel refuses to arm the partition in\nits current state, for example while it is locked.\n\nResponds with 422 if the partition is always armed and therefore cannot be\narmed or disarmed manually.\n\nResponds with 503 if the alarm panel is not available, because its hub is\noffline or did not answer.",
+        "operationId": "postProtectPartitionArmViewV2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "partition_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartitionArmRequestV2"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartitionActionResponseV2"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Arm Partition",
+        "tags": [
+          "Partitions"
+        ],
+        "security": [
+          {
+            "ApiToken": []
+          }
+        ]
+      }
+    },
+    "/v2/alarms/sites/{site_id}/partitions/{partition_id}/disarm": {
+      "post": {
+        "description": "Requests that a partition be disarmed. A 202 means the request was accepted, not\nthat the partition is disarmed. Disarming completes asynchronously. Read\n`GET /v2/alarms/sites/{site_id}/partitions/{partition_id}` to see the state.\n\nA panel partition's `state` comes from the latest recorded event; see\n`state_as_of`.\n\nResponds with 409 if the partition's alarm system has no hub, or if the hub has\nnot yet received the partition.\n\nResponds with 422 if the partition is always armed and therefore cannot be\narmed or disarmed manually.\n\nResponds with 503 if the alarm panel is not available, because its hub is\noffline or did not answer.",
+        "operationId": "postProtectPartitionDisarmViewV2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "partition_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartitionDisarmRequestV2"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ok"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartitionActionResponseV2"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseV2"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Disarm Partition",
         "tags": [
           "Partitions"
         ],
