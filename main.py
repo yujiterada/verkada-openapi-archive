@@ -4,13 +4,15 @@ Script to download OpenAPI spec, compare with existing, and commit changes if di
 Uses GitPython for Git operations and structured logging.
 """
 
-import difflib
 import json
 import logging
 import os
+import re
 import sys
 import requests
 from git import Repo, InvalidGitRepositoryError, GitCommandError
+
+from openapi_diff import describe
 
 
 # Setup logger
@@ -130,125 +132,147 @@ def git_diff(filename):
         return False
 
 
-def get_unified_diff(filename):
+def load_committed_json(filename):
     """
-    Generate a unified diff (similar to `diff -u old new`) between the committed
-    version of the file (HEAD) and the current working-tree version.
+    Load the last committed version of a JSON file.
 
     Args:
-        filename: File to diff
+        filename: File to read from HEAD
 
     Returns:
-        str: Unified diff text, or empty string if none / on error
+        dict: Parsed JSON, or None if the file has not been committed yet
+    """
+    repo = Repo('.')
+    try:
+        return json.loads(repo.git.show(f'HEAD:{filename}'))
+    except GitCommandError:
+        return None
+
+
+def build_commit_message(filename, new_spec, fallback="Update openapi spec"):
+    """
+    Describe what changed between the committed spec and the new one.
+
+    The comparison is done in openapi_diff.py on the parsed specs, so the message
+    lists exactly which endpoints and schemas were added, removed, renamed or
+    changed. No language model is needed for that.
+
+    Set OLLAMA_OVERVIEW=1 (with OLLAMA_HOST) to also put a plain-English sentence
+    from the local model under the subject line.
+
+    Args:
+        filename: Spec file, compared with its version in HEAD
+        new_spec: Newly downloaded spec (parsed JSON)
+        fallback: Commit message to use if the comparison fails
+
+    Returns:
+        str: Commit message (subject + body)
     """
     try:
-        repo = Repo('.')
-
-        # New (untracked) file: diff against an empty "old" file
-        if filename in repo.untracked_files:
-            with open(filename, 'r', encoding='utf-8') as f:
-                new_lines = f.readlines()
-            diff = difflib.unified_diff(
-                [], new_lines,
-                fromfile=f'a/{filename}', tofile=f'b/{filename}'
-            )
-            return ''.join(diff)
-
-        # Tracked file: use git to produce the unified diff against HEAD
-        return repo.git.diff('HEAD', '--', filename)
-
-    except InvalidGitRepositoryError:
-        logger.error("Not in a git repository")
-        return ''
+        old_spec = load_committed_json(filename)
+        if old_spec is None:
+            return "Add openapi spec"
+        message = describe(old_spec, new_spec)
     except Exception as e:
-        logger.error(f"Error generating diff for {filename}: {e}")
-        return ''
+        # A problem with the message must never stop the spec being archived
+        logger.error(f"Error describing changes: {e}; using default commit message")
+        return fallback
+
+    if os.environ.get('OLLAMA_OVERVIEW') == '1':
+        overview = generate_overview(message)
+        if overview:
+            subject, _, body = message.partition('\n\n')
+            message = f"{subject}\n\n{overview}\n\n{body}"
+    return message
 
 
-def generate_commit_message(diff_text, fallback="Update openapi spec"):
+def call_ollama(prompt, timeout=300, **options):
     """
-    Ask a local Ollama instance to write a git commit message (subject + body)
-    describing the given unified diff.
+    Send one prompt to the local Ollama server.
 
     Ollama connection is configured via environment variables:
         OLLAMA_HOST  - IP:port or full URL of the Ollama server
                        (e.g. "192.168.1.50:11434" or "http://192.168.1.50:11434")
-        OLLAMA_MODEL - Model name to use (default: "qwen3.6:27b")
+        OLLAMA_MODEL - Model name to use (default: "qwen3.8:27b")
 
     Args:
-        diff_text: Unified diff describing the changes
-        fallback: Commit message to use if Ollama is unavailable or fails
+        prompt: Prompt text
+        timeout: Request timeout in seconds
+        options: Ollama model options, e.g. num_ctx or temperature
 
     Returns:
-        str: Generated commit message, or the fallback on any problem
+        dict: Ollama's reply; the text is in 'response'
     """
     ollama_host = os.environ.get('OLLAMA_HOST')
     model = os.environ.get('OLLAMA_MODEL', 'qwen3.8:27b')
-
     if not ollama_host:
-        logger.warning("OLLAMA_HOST not set; using default commit message")
-        return fallback
-
-    if not diff_text.strip():
-        logger.warning("Empty diff; using default commit message")
-        return fallback
+        raise ValueError("OLLAMA_HOST is not set")
 
     # Normalize host into a full base URL
     if not ollama_host.startswith(('http://', 'https://')):
         ollama_host = f"http://{ollama_host}"
     ollama_host = ollama_host.rstrip('/')
 
-    # OpenAPI diffs can be huge; truncate to keep the prompt manageable
-    MAX_DIFF_CHARS = 12000
-    if len(diff_text) > MAX_DIFF_CHARS:
-        logger.info(
-            f"Diff is large ({len(diff_text)} chars); truncating to {MAX_DIFF_CHARS}"
-        )
-        diff_text = diff_text[:MAX_DIFF_CHARS] + "\n... (diff truncated) ...\n"
+    logger.info(f"Sending {len(prompt)} characters to Ollama ({model}) at {ollama_host}")
+    response = requests.post(
+        f"{ollama_host}/api/generate",
+        json={"model": model, "prompt": prompt, "stream": False, "think": False,
+              "options": options},
+        timeout=timeout,
+    )
+    response.raise_for_status()
+    return response.json()
 
-    prompt = (
-        "You write clear, conventional git commit messages.\n"
-        "Below is a unified diff of changes to a Verkada OpenAPI specification file.\n"
-        "Write a git commit message describing these changes.\n\n"
+
+def overview_prompt(message):
+    """Prompt asking for one sentence about an already finished change list."""
+    return (
+        "Below is a complete, verified list of what changed in the Verkada API "
+        "specification. + means added, - means removed, ~ means changed.\n"
+        "Write ONE sentence of at most 30 words telling a developer who uses this API "
+        "what is different for them.\n\n"
         "Rules:\n"
-        "- First line: a short summary in imperative mood, at most 72 characters.\n"
-        "- Then a blank line.\n"
-        "- Then a body with bullet points describing the notable changes.\n"
-        "- Output ONLY the commit message. No preamble, explanation, or code fences.\n\n"
-        f"Diff:\n{diff_text}\n"
+        "- Use only facts from the list. If something was only reworded, say so.\n"
+        "- Name the product area (for example alarms or guest) instead of counting items.\n"
+        "- Output ONLY the sentence: no preamble, bullets, quotes or code fences.\n\n"
+        f"{message}\n"
     )
 
+
+def check_overview(text, message):
+    """
+    Return the model's sentence if it is usable, otherwise None.
+
+    It has to be short, and every path or identifier in it has to appear in the
+    list of changes, so invented names never reach the commit.
+    """
+    text = ' '.join(text.replace('`', '').split())
+    if not text or len(text) > 300:
+        return None
+    names = re.findall(r'/\w[\w/{}-]*|\b\w+_\w+\b|\b[A-Za-z]+[a-z0-9][A-Z]\w*', text)
+    unknown = [name for name in names if name.rstrip('/') not in message]
+    if unknown:
+        logger.warning(f"Overview mentions {unknown}, not in the list of changes; leaving it out")
+        return None
+    return text
+
+
+def generate_overview(message):
+    """
+    Ask the local model for a one-sentence overview of the list of changes.
+
+    Args:
+        message: Finished commit message from openapi_diff.describe()
+
+    Returns:
+        str: One sentence, or None on any problem (the message works without it)
+    """
     try:
-        logger.info(f"Requesting commit message from Ollama ({model}) at {ollama_host}")
-        response = requests.post(
-            f"{ollama_host}/api/generate",
-            json={"model": model, "prompt": prompt, "stream": False, "think": False},
-            timeout=300,
-        )
-        response.raise_for_status()
-        message = response.json().get('response', '').strip()
-
-        if not message:
-            logger.warning("Ollama returned an empty response; using default message")
-            return fallback
-
-        # Strip surrounding markdown code fences if the model added them
-        if message.startswith("```"):
-            lines = [
-                line for line in message.splitlines()
-                if not line.strip().startswith("```")
-            ]
-            message = "\n".join(lines).strip()
-
-        logger.info("Successfully generated commit message from Ollama")
-        return message or fallback
-
-    except requests.RequestException as e:
-        logger.error(f"Error calling Ollama: {e}; using default message")
-        return fallback
+        reply = call_ollama(overview_prompt(message), num_ctx=16384, temperature=0)
+        return check_overview(reply.get('response', ''), message)
     except Exception as e:
-        logger.error(f"Unexpected error generating commit message: {e}; using default message")
-        return fallback
+        logger.warning(f"No overview from Ollama: {e}")
+        return None
 
 
 def git_commit(filename, message="Update openapi spec"):
@@ -420,10 +444,9 @@ def main():
     if has_changes:
         logger.info("Changes detected, proceeding with transform, commit, and push")
 
-        # Step 4a: Build a unified diff of the changes and ask Ollama for a
-        # commit message, then commit the raw openapi spec.
-        diff_text = get_unified_diff(OUTPUT_FILE)
-        commit_message = generate_commit_message(diff_text, fallback="Update openapi spec")
+        # Step 4a: Compare the new spec with the committed one to describe what
+        # changed, then commit the raw openapi spec.
+        commit_message = build_commit_message(OUTPUT_FILE, data)
 
         if not git_commit(OUTPUT_FILE, message=commit_message):
             logger.error("Failed to commit changes. Exiting.")
