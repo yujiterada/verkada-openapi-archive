@@ -228,7 +228,7 @@ def overview_prompt(message):
     """Prompt asking for one sentence about an already finished change list."""
     return (
         "Below is a complete, verified list of what changed in the Verkada API "
-        "specification. + means added, - means removed, ~ means changed.\n"
+        "specification, grouped under Added, Changed, Removed and Documentation.\n"
         "Write ONE sentence of at most 30 words telling a developer who uses this API "
         "what is different for them.\n\n"
         "Rules:\n"

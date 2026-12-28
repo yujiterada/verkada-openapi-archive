@@ -26,7 +26,6 @@ METHODS = ('get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'trace')
 
 SUBJECT_MAX = 72      # git convention
 LIST_MAX = 100        # entries listed per section before "... and N more"
-DETAIL_MAX = 12       # detail lines per endpoint / schema
 TEXT_MAX = 240        # characters quoted from a description
 TEXT_EDITS = 3        # edits listed per description
 
@@ -680,6 +679,8 @@ class SpecDiff:
         self.other = self._diff_rest(old, new)
         self._usage = self._schema_usage(new, new_ops)
         self._new_schemas = new_schemas
+        self.request_schemas = set(self._schema_usage(new, {
+            key: {k: op.get(k) for k in ('parameters', 'requestBody')} for key, op in new_ops.items()}))
 
     # -- matching ----------------------------------------------------------
 
@@ -792,14 +793,10 @@ class SpecDiff:
         return self._usage.get(schema, [])
 
     def values(self, schema):
-        """': panel, camera' for a new schema that is a list of allowed values."""
+        """' (panel, camera)' for a new schema that is a list of allowed values."""
         body = self._new_schemas.get(schema)
         values = body.get('enum') if isinstance(body, dict) else None
-        return ': ' + _short(', '.join(map(str, values)), 100) if values else ''
-
-    def changed_schemas_of(self, endpoint):
-        """Schemas used by an endpoint that changed in more than wording."""
-        return [name for name in self.split(self.schemas_changed)[0] if endpoint in self.used_by(name)]
+        return f" ({_short(', '.join(map(str, values)), 100)})" if values else ''
 
     # -- overall ------------------------------------------------------------
 
@@ -892,7 +889,7 @@ def _areas(paths):
     return [_common_path(group) or '/' + '/'.join(area) for area, group in groups.items()]
 
 
-def _listed(prefix, names, limit=SUBJECT_MAX):
+def _listed(prefix, names, limit):
     """'<prefix> A, B +3 more', longest version that fits first."""
     for shown in range(len(names), 0, -1):
         rest = f' +{len(names) - shown} more' if shown < len(names) else ''
@@ -901,7 +898,7 @@ def _listed(prefix, names, limit=SUBJECT_MAX):
             yield text
 
 
-def _subject_candidates(diff):
+def _subject_candidates(diff, limit):
     """One list per kind of change, each ordered from most to least detailed."""
     def endpoint(verb, keys):
         if len(keys) == 1:
@@ -915,7 +912,7 @@ def _subject_candidates(diff):
             yield f"{verb} {len(keys)} endpoints under {', '.join(areas)}"
             broad = ['/' + '/'.join(a.split('/')[1:3]) for a in areas]
             yield f"{verb} {len(keys)} endpoints under {', '.join(broad)}"
-            yield from _listed(f'{verb} {len(keys)} endpoints in {len(broad)} areas:', broad)
+            yield from _listed(f'{verb} {len(keys)} endpoints in {len(broad)} areas:', broad, limit)
         if keys:
             yield f'{verb} {_plural(len(keys), "endpoint")}'
 
@@ -933,7 +930,7 @@ def _subject_candidates(diff):
 
     def schema(verb, names):
         if names:
-            yield from _listed(f"{verb} schema" if len(names) == 1 else f'{verb} {len(names)} schemas:', names)
+            yield from _listed(f"{verb} schema" if len(names) == 1 else f'{verb} {len(names)} schemas:', names, limit)
             yield f'{verb} {_plural(len(names), "schema")}'
 
     def updated(wanted):
@@ -953,7 +950,7 @@ def _subject_candidates(diff):
                 options += [f'Update {noun} {name(keys[0])} ({marks})' for marks in _marks(changes)]
                 options.append(f'Update {noun} {name(keys[0])}')
             elif noun == 'schema':
-                options += _listed(f'Update {len(keys)} schemas:', keys)
+                options += _listed(f'Update {len(keys)} schemas:', keys, limit)
             else:
                 parts = {c.where.split(' ')[0] for k in keys for c in changed[k] if c.kind == 'api'}
                 part = {'response': 'responses', 'query': 'query params'}.get(''.join(parts))
@@ -985,16 +982,16 @@ def _subject_candidates(diff):
         wording = list(diff.endpoints_changed) + list(diff.schemas_changed)
         if wording:
             names = [' '.join(k) if isinstance(k, tuple) else k for k in wording]
-            clauses.append(list(_listed('Update docs for', names)) + ['Update docs only'])
+            clauses.append(list(_listed('Update docs for', names, limit)) + [f'Update docs in {len(names)} places'])
         elif diff.other:
             clauses.append(['Update docs for the API as a whole'])
 
     return clauses
 
 
-def build_subject(diff):
-    """One line, at most 72 characters, leading with what matters most."""
-    clauses = _subject_candidates(diff)
+def _summary(diff, limit):
+    """What changed in at most `limit` characters, most important first."""
+    clauses = _subject_candidates(diff, limit)
     if not clauses:
         return 'Reorder OpenAPI spec (no content changes)'
 
@@ -1004,12 +1001,12 @@ def build_subject(diff):
         for options in clauses[1:]:
             for option in options:
                 joined = f'{subject}; {option[0].lower()}{option[1:]}'
-                if len(joined) <= SUBJECT_MAX:
+                if len(joined) <= limit:
                     subject, used = joined, used + 1
                     break
         return subject, used
 
-    first = [c for c in clauses[0] if len(c) <= SUBJECT_MAX] or [clauses[0][-1][:SUBJECT_MAX]]
+    first = [c for c in clauses[0] if len(c) <= limit] or [clauses[0][-1][:limit]]
     starts = first[:1]
     if len(clauses) > 1:
         if len(first) > 1 and first[0].startswith(first[1]):
@@ -1020,59 +1017,9 @@ def build_subject(diff):
     return ' '.join(subject.split())  # names and titles can contain line breaks
 
 
-def _tally(diff):
-    """'Endpoints: 3 added, 1 changed | Schemas: 2 added'"""
-    parts = []
-    for label, added, removed, renamed, changed in (
-            ('Endpoints', diff.endpoints_added, diff.endpoints_removed,
-             diff.endpoints_renamed, diff.endpoints_changed),
-            ('Schemas', diff.schemas_added, diff.schemas_removed,
-             diff.schemas_renamed, diff.schemas_changed)):
-        real, wording = diff.split(OrderedDict(
-            (k, v) for k, v in changed.items() if k not in renamed.values()))
-        counts = [(added, 'added'), (removed, 'removed'), (renamed, 'renamed'),
-                  (real, 'changed'), (wording, 'docs only')]
-        text = ', '.join(f'{len(items)} {word}' for items, word in counts if items)
-        if text:
-            parts.append(f'{label}: {text}')
-    if diff.other:
-        parts.append(f'Other: {len(diff.other)}')
-    return ' | '.join(parts)
-
-
 def _line(change):
     text = ': '.join(filter(None, [change.where, change.detail]))
     return text
-
-
-def _detail_lines(changes, indent='    '):
-    order = {'api': 0, 'docs': 1, 'title': 1, 'example': 2}
-    rows = sorted(changes, key=lambda c: order[c.kind])
-    # Updated examples only follow the real change, so mention them on their own only
-    examples = [c for c in rows if c.kind == 'example']
-    rows = [c for c in rows if c.kind != 'example']
-    examples = [] if rows else examples
-    lines = [f'{indent}{c.op} {_line(c)}' for c in rows[:DETAIL_MAX]]
-    if len(rows) > DETAIL_MAX:
-        lines.append(f'{indent}... and {len(rows) - DETAIL_MAX} more')
-    if examples:
-        lines.append(f'{indent}~ example updated')
-    return lines
-
-
-def _section(title, lines, count):
-    if not count:
-        return []
-    return [f'{title} ({count})'] + lines + ['']
-
-
-def _capped(entries):
-    lines = []
-    for entry in entries[:LIST_MAX]:
-        lines += entry if isinstance(entry, list) else [entry]
-    if len(entries) > LIST_MAX:
-        lines.append(f'  ... and {len(entries) - LIST_MAX} more')
-    return lines
 
 
 def _mirrors(diff, schema, changes):
@@ -1095,93 +1042,168 @@ def _mirrors(diff, schema, changes):
     return max(twins, key=likeness, default=None)
 
 
-def _grouped(changed, name, mirrors=lambda key, changes: None):
-    """Entries that changed in exactly the same way are listed together."""
+# One line of the message. action: add, remove, change or rename.
+# noun: 'endpoint' or 'schema' for a whole one, 'part' for something inside one.
+Item = namedtuple('Item', 'action noun kind areas text names')
+
+
+def _area(path):
+    """Product area of a path: /v2/cameras/helix/events -> cameras."""
+    for part in path.split('/'):
+        if part and part not in ('core', 'stream') and not re.fullmatch(r'v\d+|\{.*\}', part):
+            return part if re.fullmatch(r'[\w-]{1,20}', part) else 'api'
+    return 'api'
+
+
+def _part_items(diff, changed, noun):
+    """Lines for changes inside endpoints or schemas; identical ones are merged."""
     groups = OrderedDict()
-    entries = []
     for key, changes in changed.items():
-        twin = mirrors(key, changes)
+        name = ' '.join(key) if noun == 'endpoint' else key
+        areas = {_area(key[1])} if noun == 'endpoint' else {_area(k[1]) for k in diff.used_by(key)}
+        twin = _mirrors(diff, key, changes) if noun == 'schema' else None
         if twin:
-            entries.append(f"  ~ {key}  (same change as {' '.join(twin)})")
+            kind = 'api' if any(c.kind == 'api' for c in changes) else 'docs'
+            lines = [('change', kind, f"same change as {' '.join(twin)}")]
         else:
-            groups.setdefault(tuple(changes), []).append(key)
-    for changes, keys in groups.items():
-        if len(keys) == 1:
-            entries.append([f'  ~ {name(keys[0])}'] + _detail_lines(changes))
-        else:
-            entries.append([f'  ~ Same change in these {len(keys)}:'] + [f'      {name(k)}' for k in keys]
-                           + _detail_lines(changes))
-    return entries
+            lines = []
+            # Updated examples only follow the real change, so skip them next to one
+            for change in [c for c in changes if c.kind != 'example'] or changes:
+                if change.op == '~':
+                    text = _line(change)
+                elif change.detail.startswith('allowed value'):
+                    text = change.detail + (f' for {change.where}' if change.where else '')
+                else:
+                    text = ('field ' if noun == 'schema' else '') + change.where \
+                        + (f' ({change.detail})' if change.detail else '')
+                lines.append(({'+': 'add', '-': 'remove', '~': 'change'}[change.op],
+                              'api' if change.kind == 'api' else 'docs', text))
+        for line in lines:
+            groups.setdefault(line, []).append((name, areas))
+
+    for (action, kind, text), targets in groups.items():
+        names = [name for name, _ in targets]
+        target = names[0] if len(names) == 1 else _plural(len(names), noun)
+        text = {'add': f'{text} in {target}', 'remove': f'{text} from {target}',
+                'change': f'{target}: {text}'}[action]
+        yield Item(action, 'part', kind, set().union(*(areas for _, areas in targets)),
+                   text, names if len(names) > 1 else [])
+
+
+def _items(diff):
+    """Every line of the message, endpoints first."""
+    def titled(key):
+        title = diff.summaries.get(key)
+        return ' '.join(key) + (f' ({_short(title, 100)})' if title else '')
+
+    def areas(schema):
+        return {_area(key[1]) for key in diff.used_by(schema)}
+
+    renames = OrderedDict()
+    for a, b in sorted(diff.endpoints_renamed.items(), key=lambda pair: pair[1][::-1]):
+        renames.setdefault(_rename_prefix(a[1], b[1]), []).append(b)
+    for (a, b), keys in renames.items():
+        yield Item('rename', 'endpoint', 'api', {_area(b)},
+                   f"{_plural(len(keys), 'endpoint')}: {a} -> {b}", [titled(k) for k in keys])
+    for action, keys in (('add', diff.endpoints_added), ('remove', diff.endpoints_removed)):
+        for key in keys:
+            yield Item(action, 'endpoint', 'api', {_area(key[1])}, titled(key), [])
+    yield from _part_items(diff, diff.endpoints_changed, 'endpoint')
+
+    for a, b in diff.schemas_renamed.items():
+        yield Item('rename', 'schema', 'api', areas(b), f'schema {a} -> {b}', [])
+    for name in diff.schemas_added:
+        yield Item('add', 'schema', 'api', areas(name), name + diff.values(name), [])
+    for name in diff.schemas_removed:
+        yield Item('remove', 'schema', 'api', set(), name, [])
+    yield from _part_items(diff, diff.schemas_changed, 'schema')
+
+    for change in diff.other:
+        yield Item({'+': 'add', '-': 'remove', '~': 'change'}[change.op], 'part',
+                   'api' if change.kind == 'api' else 'docs', {'api'}, _line(change), [])
+
+
+def is_breaking(diff):
+    """
+    Could this stop existing calls from working? True for removed, renamed or
+    newly required things and changed types. A rule of thumb, not a guarantee;
+    error responses and schemas that no endpoint uses are left out.
+    """
+    if diff.endpoints_removed or diff.endpoints_renamed:
+        return True
+    for changes in diff.endpoints_changed.values():
+        for c in changes:
+            if c.kind != 'api' or re.match(r'response [45]', c.where):
+                continue
+            if c.detail.startswith(('type ', 'renamed to', 'no longer has a body')):
+                return True
+            if ' param ' in c.where and (c.op == '-' or c.detail == 'now required'
+                                         or c.op == '+' and ', required' in c.detail):
+                return True
+    for name, changes in diff.schemas_changed.items():
+        if not diff.used_by(name):
+            continue
+        for c in changes:
+            if c.kind == 'api' and (c.op == '-' or c.detail.startswith(('type ', 'renamed to'))):
+                return True
+            if name in diff.request_schemas and (
+                    c.detail == 'now required' or c.op == '+' and ', required' in c.detail):
+                return True
+    return False
+
+
+def build_subject(diff):
+    """
+    Conventional Commits line of at most 72 characters, for example
+    'feat(cameras)!: rename 11 endpoints: video_tagging -> helix'.
+    """
+    items = list(_items(diff))
+    api = [i for i in items if i.kind == 'api']
+    if not items or all(i.areas == {'api'} and i.noun == 'part' for i in api or items):
+        kind = 'chore' if api or not items else 'docs'
+    elif not api:
+        kind = 'docs'
+    else:
+        kind = 'feat' if is_breaking(diff) or any(i.action != 'change' for i in api) else 'fix'
+
+    # The area comes from whole endpoints if there are any, else from what is used
+    pool = api or items
+    pool = [i for i in pool if i.noun == 'endpoint'] or pool
+    areas = list(OrderedDict.fromkeys(area for i in pool for area in sorted(i.areas)))
+    scope = ','.join(areas) if 1 <= len(areas) <= 2 else 'api' if areas or not items else 'schemas'
+
+    prefix = f"{kind}({scope}){'!' if is_breaking(diff) else ''}: "
+    text = _summary(diff, SUBJECT_MAX - len(prefix))
+    # "feat(alarms): add 3 endpoints under /v2/alarms" says alarms twice
+    text = re.sub(rf' under /v\d+/{re.escape(scope)}(?=;|$)', '', text)
+    return prefix + text[0].lower() + text[1:]
 
 
 def build_message(diff):
-    """Full commit message: subject, one-line tally, then the details."""
-    subject = build_subject(diff)
-    if not diff:
-        return subject
-
-    def ep(key):
-        return ' '.join(key)
-
-    def ep_titled(key):
-        title = diff.summaries.get(key)
-        return f'{ep(key)}  ({_short(title, 100)})' if title else ep(key)
-
-    def users(name):
-        keys = diff.used_by(name)
-        if not keys:
-            return '  (not referenced by any endpoint)'
-        more = f' +{len(keys) - 2} more' if len(keys) > 2 else ''
-        return f"  (used by {', '.join(ep(k) for k in keys[:2])}{more})"
-
-    def mirrors(name, changes):
-        return _mirrors(diff, name, changes)
-
-    lines = []
-
-    # Endpoints
-    renames = OrderedDict()
-    for a, b in sorted(diff.endpoints_renamed.items(), key=lambda pair: pair[1][::-1]):
-        renames.setdefault(_rename_prefix(a[1], b[1]), []).append((a, b))
-    entries = []
-    for (a, b), pairs in renames.items():
-        entry = [f'  {a} -> {b}']
-        for _, key in pairs:
-            entry.append(f'    {ep_titled(key)}')
-        entries.append(entry)
-    lines += _section('ENDPOINTS RENAMED', _capped(entries), len(diff.endpoints_renamed))
-    lines += _section('ENDPOINTS ADDED', _capped([f'  + {ep_titled(k)}' for k in diff.endpoints_added]),
-                      len(diff.endpoints_added))
-    lines += _section('ENDPOINTS REMOVED', _capped([f'  - {ep_titled(k)}' for k in diff.endpoints_removed]),
-                      len(diff.endpoints_removed))
-    real, ep_wording = diff.split(diff.endpoints_changed)
-    lines += _section('ENDPOINTS CHANGED', _capped(_grouped(real, ep)), len(real))
-
-    # Schemas
-    lines += _section('SCHEMAS RENAMED', _capped([f'  {a} -> {b}' for a, b in diff.schemas_renamed.items()]),
-                      len(diff.schemas_renamed))
-    used = [n for n in diff.schemas_added if diff.used_by(n)]
-    unused = [n for n in diff.schemas_added if not diff.used_by(n)]
-    entries = [f'  + {n}{diff.values(n)}' for n in used]
-    if unused:
-        entries += ['  Not referenced by any endpoint:'] + [f'  + {n}{diff.values(n)}' for n in unused]
-    lines += _section('SCHEMAS ADDED', _capped(entries), len(diff.schemas_added))
-    lines += _section('SCHEMAS REMOVED', _capped([f'  - {n}' for n in diff.schemas_removed]),
-                      len(diff.schemas_removed))
-    real, schema_wording = diff.split(diff.schemas_changed)
-    lines += _section('SCHEMAS CHANGED', _capped(_grouped(real, lambda n: n + users(n), mirrors)), len(real))
-
-    lines += _section('OTHER', _capped([f'  {c.op} {_line(c)}' for c in diff.other]), len(diff.other))
-
-    def ep_see(key):
-        names = diff.changed_schemas_of(key)
-        return ep(key) + (f"  (but see {', '.join(names)} above)" if names else '')
-
-    wording = _grouped(ep_wording, ep_see) + _grouped(schema_wording, str, mirrors)
-    lines += _section('DOCS ONLY: DESCRIPTIONS, EXAMPLES, TAGS', _capped(wording), len(ep_wording) + len(schema_wording))
-
-    body = '\n'.join(lines).rstrip()
-    return f'{subject}\n\n{_tally(diff)}\n\n{body}\n'
+    """Subject line, then the changes under Added, Changed, Removed, Documentation."""
+    items = list(_items(diff))
+    lines = [build_subject(diff), '']
+    for title, actions in (('Added', ('add',)), ('Changed', ('change', 'rename')),
+                           ('Removed', ('remove',)), ('Documentation', None)):
+        chosen = [i for i in items if (i.kind == 'docs' if actions is None
+                                       else i.kind == 'api' and i.action in actions)]
+        if not chosen:
+            continue
+        lines.append(title)
+        for item in chosen[:LIST_MAX]:
+            text = item.text
+            if item.action == 'rename':
+                text = f'Renamed {text}'
+            elif item.noun != 'part':
+                text = f'{item.noun} {text}'
+            if item.action in ('add', 'remove'):
+                text = text[:1].upper() + text[1:]
+            lines.append(f'- {text}')
+            lines += [f'    {name}' for name in item.names]
+        if len(chosen) > LIST_MAX:
+            lines.append(f'- ... and {len(chosen) - LIST_MAX} more')
+        lines.append('')
+    return '\n'.join(lines).rstrip() + '\n'
 
 
 def describe(old, new):
