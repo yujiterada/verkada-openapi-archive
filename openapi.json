@@ -829,6 +829,59 @@
                 "title": "AccessSiteInfo",
                 "type": "object"
             },
+            "AccessSiteItemV2": {
+                "additionalProperties": false,
+                "description": "A single site in the organization.",
+                "properties": {
+                    "name": {
+                        "description": "The display name of the site.",
+                        "title": "Name",
+                        "type": "string"
+                    },
+                    "parent_site_id": {
+                        "description": "The unique identifier of the parent site, or null for a top-level site.",
+                        "title": "Parent Site Id",
+                        "type": "string"
+                    },
+                    "path": {
+                        "description": "The full hierarchy path of the site, from root to leaf, joined by \" / \" (e.g., \"Austin / Building A\").",
+                        "title": "Path",
+                        "type": "string"
+                    },
+                    "site_id": {
+                        "description": "The unique identifier of the site.",
+                        "title": "Site Id",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "site_id",
+                    "path"
+                ],
+                "title": "AccessSiteItemV2",
+                "type": "object"
+            },
+            "AccessSitesListResponseV2": {
+                "additionalProperties": false,
+                "description": "Response schema for listing sites.",
+                "properties": {
+                    "cursor": {
+                        "description": "The pagination cursor used to fetch the next page of results.",
+                        "title": "Cursor",
+                        "type": "string"
+                    },
+                    "items": {
+                        "description": "A page of sites in the organization.",
+                        "items": {
+                            "$ref": "#/components/schemas/AccessSiteItemV2"
+                        },
+                        "title": "Items",
+                        "type": "array"
+                    }
+                },
+                "title": "AccessSitesListResponseV2",
+                "type": "object"
+            },
             "AccessUserCodeOverrideRequestV1": {
                 "properties": {
                     "email": {
@@ -1116,6 +1169,152 @@
                 ],
                 "title": "AlarmStatus",
                 "type": "string"
+            },
+            "AlarmTimelineActorType": {
+                "description": "Who or what performed a timeline entry.",
+                "enum": [
+                    "user",
+                    "agent",
+                    "schedule",
+                    "api_key",
+                    "anonymous",
+                    "system",
+                    "unspecified"
+                ],
+                "title": "AlarmTimelineActorType",
+                "type": "string"
+            },
+            "AlarmTimelineEntryType": {
+                "description": "What a timeline entry records.",
+                "enum": [
+                    "armed",
+                    "disarmed",
+                    "partition_tripped",
+                    "alarm_event",
+                    "status_changed",
+                    "agent_review",
+                    "contact_called",
+                    "text_sent",
+                    "text_received",
+                    "dispatch",
+                    "announcement",
+                    "talkdown",
+                    "deterrence",
+                    "lockdown"
+                ],
+                "title": "AlarmTimelineEntryType",
+                "type": "string"
+            },
+            "AlarmTimelineEntryV2": {
+                "additionalProperties": false,
+                "description": "One step in an alarm's timeline.",
+                "properties": {
+                    "actor_id": {
+                        "description": "The identifier of the user or API key that performed the entry. Null for any other actor.",
+                        "title": "Actor Id",
+                        "type": "string"
+                    },
+                    "actor_type": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AlarmTimelineActorType"
+                            }
+                        ],
+                        "description": "Who or what performed the entry. `agent` is a Verkada monitoring agent. Null when the entry has no actor, as for a sensor event."
+                    },
+                    "description": {
+                        "description": "A one-line, human-readable summary of the entry.",
+                        "title": "Description",
+                        "type": "string"
+                    },
+                    "device_id": {
+                        "description": "The identifier of the device involved, such as the sensor that tripped or the keypad used. Null when no device was involved.",
+                        "format": "uuid",
+                        "title": "Device Id",
+                        "type": "string"
+                    },
+                    "entry_type": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AlarmTimelineEntryType"
+                            }
+                        ],
+                        "description": "What the entry records."
+                    },
+                    "occurred_at": {
+                        "description": "RFC 3339 timestamp of when the entry occurred.",
+                        "title": "Occurred At",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "occurred_at",
+                    "entry_type",
+                    "description"
+                ],
+                "title": "AlarmTimelineEntryV2",
+                "type": "object"
+            },
+            "AlarmTimelineResponseV2": {
+                "additionalProperties": false,
+                "description": "Response schema for an alarm's timeline.",
+                "example": {
+                    "alarm_id": "8b7a6c5d-4e3f-2a1b-0c9d-8e7f6a5b4c3d",
+                    "items": [
+                        {
+                            "actor_id": null,
+                            "actor_type": "schedule",
+                            "description": "Warehouse armed by a schedule.",
+                            "device_id": null,
+                            "entry_type": "armed",
+                            "occurred_at": "2026-07-28T05:00:00Z"
+                        },
+                        {
+                            "actor_id": null,
+                            "actor_type": null,
+                            "description": "Loading Dock Door tripped Warehouse; the alarm went off 30 seconds later.",
+                            "device_id": "3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
+                            "entry_type": "partition_tripped",
+                            "occurred_at": "2026-07-28T18:03:41Z"
+                        },
+                        {
+                            "actor_id": null,
+                            "actor_type": "agent",
+                            "description": "A monitoring agent requested an emergency dispatch.",
+                            "device_id": null,
+                            "entry_type": "dispatch",
+                            "occurred_at": "2026-07-28T18:05:02Z"
+                        }
+                    ],
+                    "truncated": false
+                },
+                "properties": {
+                    "alarm_id": {
+                        "description": "The identifier of the alarm.",
+                        "format": "uuid",
+                        "title": "Alarm Id",
+                        "type": "string"
+                    },
+                    "items": {
+                        "description": "The alarm's timeline, oldest first.",
+                        "items": {
+                            "$ref": "#/components/schemas/AlarmTimelineEntryV2"
+                        },
+                        "title": "Items",
+                        "type": "array"
+                    },
+                    "truncated": {
+                        "default": false,
+                        "description": "True when the alarm has more history than this endpoint returns, so the newest entries are missing from `items`.",
+                        "title": "Truncated",
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "alarm_id"
+                ],
+                "title": "AlarmTimelineResponseV2",
+                "type": "object"
             },
             "AlarmType": {
                 "description": "The class of an alarm.\n\n``intrusion`` is the default; ``duress`` and ``fire`` are set from the\ncorresponding flags on the alarm record.",
@@ -2960,6 +3159,58 @@
                 "title": "CameraConfigPostRequestV1",
                 "type": "object"
             },
+            "CameraDeviceSettingsV2": {
+                "additionalProperties": false,
+                "properties": {
+                    "camera_id": {
+                        "description": "The unique identifier of the camera.",
+                        "title": "Camera Id",
+                        "type": "string"
+                    },
+                    "codec": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/CodecV2"
+                            }
+                        ],
+                        "description": "The video codec the camera records with: h264 or h265. Null if the camera uses another encoding."
+                    },
+                    "night_mode": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/NightModeV2"
+                            }
+                        ],
+                        "description": "Night mode: auto switches to night mode in low light; force_off keeps the camera in day mode."
+                    },
+                    "rotation_degrees": {
+                        "description": "How far the camera's image is rotated, in degrees, as the camera stores it: 0, 90, 180 or 270. Which value shows the image the right way up depends on how the camera's model is mounted; for example, dome cameras are usually upright at 180.",
+                        "title": "Rotation Degrees",
+                        "type": "integer"
+                    },
+                    "tamper": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/TamperV2"
+                            }
+                        ],
+                        "description": "Tamper detection: off, or on with low, medium or high sensitivity. Null if the camera's tamper settings can't be read."
+                    },
+                    "wdr": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/WdrV2"
+                            }
+                        ],
+                        "description": "Wide dynamic range: on, off, or day_only (on only in day mode)."
+                    }
+                },
+                "required": [
+                    "camera_id"
+                ],
+                "title": "CameraDeviceSettingsV2",
+                "type": "object"
+            },
             "CameraEvent": {
                 "additionalProperties": false,
                 "description": "Camera event",
@@ -4548,7 +4799,7 @@
                 "type": "object"
             },
             "CloudBackupWeekdayV2": {
-                "description": "A day of the week as a full name, per v2-standards section 8.",
+                "description": "A day of the week as a full name.",
                 "enum": [
                     "Sunday",
                     "Monday",
@@ -4583,6 +4834,15 @@
                 ],
                 "title": "CloudBackupWindowV2",
                 "type": "object"
+            },
+            "CodecV2": {
+                "description": "An enumeration.",
+                "enum": [
+                    "h264",
+                    "h265"
+                ],
+                "title": "CodecV2",
+                "type": "string"
             },
             "ConflictingExternalId": {
                 "description": "External ID already exists in organization on another user",
@@ -4869,6 +5129,56 @@
                     "end_time"
                 ],
                 "title": "CreateAccessScheduleEventV2",
+                "type": "object"
+            },
+            "CreateAccessSiteRequestV2": {
+                "description": "Request body for creating a site.",
+                "properties": {
+                    "name": {
+                        "description": "The display name of the site. Must be unique among the sites that share its parent (case-insensitive).",
+                        "maxLength": 255,
+                        "minLength": 1,
+                        "title": "Name",
+                        "type": "string"
+                    },
+                    "parent_site_id": {
+                        "description": "The site to create this site under. Omit to create a top-level site in the organization.",
+                        "format": "uuid",
+                        "title": "Parent Site Id",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name"
+                ],
+                "title": "CreateAccessSiteRequestV2",
+                "type": "object"
+            },
+            "CreateAccessSiteResponseV2": {
+                "additionalProperties": false,
+                "description": "Response schema for a created site.",
+                "properties": {
+                    "name": {
+                        "description": "The display name of the new site.",
+                        "title": "Name",
+                        "type": "string"
+                    },
+                    "parent_site_id": {
+                        "description": "The unique identifier of the parent site, or null for a top-level site.",
+                        "title": "Parent Site Id",
+                        "type": "string"
+                    },
+                    "site_id": {
+                        "description": "The unique identifier of the new site.",
+                        "title": "Site Id",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "site_id",
+                    "name"
+                ],
+                "title": "CreateAccessSiteResponseV2",
                 "type": "object"
             },
             "CreateLicensePlateOfInterestRequestV2": {
@@ -6291,7 +6601,7 @@
                 "type": "object"
             },
             "DoorExceptionV2": {
-                "description": "v2 response model for a Door Exception within an Exception Calendar.\n\nOverrides ``recurrence_rule`` to use ``CalendarExceptionRecurrenceRuleV2`` so that\n``by_day`` serialises as full weekday strings per v2-standards §8.",
+                "description": "v2 response model for a Door Exception within an Exception Calendar.\n\nOverrides ``recurrence_rule`` to use ``CalendarExceptionRecurrenceRuleV2`` so that\n``by_day`` serialises as full weekday strings.",
                 "properties": {
                     "all_day_default": {
                         "default": false,
@@ -10823,6 +11133,27 @@
                 "title": "ListAccessLevelsQueryV2",
                 "type": "object"
             },
+            "ListAccessSitesQueryV2": {
+                "description": "Query parameters for listing sites.",
+                "properties": {
+                    "cursor": {
+                        "description": "Pagination cursor from a previous response. Use to fetch the next page of results.",
+                        "title": "Cursor",
+                        "type": "string"
+                    },
+                    "limit": {
+                        "default": 100,
+                        "description": "Maximum number of sites to return per page. Default is 100, maximum is 1000.",
+                        "exclusiveMinimum": true,
+                        "maximum": 1000,
+                        "minimum": 0,
+                        "title": "Limit",
+                        "type": "integer"
+                    }
+                },
+                "title": "ListAccessSitesQueryV2",
+                "type": "object"
+            },
             "ListAccessUsersRequestV2": {
                 "description": "Query parameters for listing access users.",
                 "properties": {
@@ -11438,6 +11769,15 @@
                     "NJSNAP"
                 ],
                 "title": "NJSnapReasonType",
+                "type": "string"
+            },
+            "NightModeV2": {
+                "description": "An enumeration.",
+                "enum": [
+                    "auto",
+                    "force_off"
+                ],
+                "title": "NightModeV2",
                 "type": "string"
             },
             "NotFound": {
@@ -17798,6 +18138,17 @@
                 "title": "StreamTypeV2",
                 "type": "string"
             },
+            "TamperV2": {
+                "description": "An enumeration.",
+                "enum": [
+                    "off",
+                    "low",
+                    "medium",
+                    "high"
+                ],
+                "title": "TamperV2",
+                "type": "string"
+            },
             "ThumbnailImageRequestV1": {
                 "properties": {
                     "camera_id": {
@@ -20265,6 +20616,16 @@
                 "title": "VisitResponseItemV2",
                 "type": "object"
             },
+            "WdrV2": {
+                "description": "An enumeration.",
+                "enum": [
+                    "on",
+                    "off",
+                    "day_only"
+                ],
+                "title": "WdrV2",
+                "type": "string"
+            },
             "WebhookConfigDeleteRequest": {
                 "properties": {
                     "webhook_id": {
@@ -20436,7 +20797,7 @@
                 "type": "string"
             },
             "WeekdayV2": {
-                "description": "Day of the week for an Access Level schedule event.\n\nFull day names per v2-standards §8 (\"Days of week: full strings\").",
+                "description": "Day of the week for an Access Level schedule event, as a full day name.",
                 "enum": [
                     "Monday",
                     "Tuesday",
@@ -31456,6 +31817,59 @@
                 ]
             }
         },
+        "/v2/alarms/alarms/{alarm_id}/timeline": {
+            "get": {
+                "description": "Returns everything that happened during an alarm, oldest first: the arm that was\nin force when it triggered, the sensors that tripped, the monitoring center's\nreview, calls and texts to contacts, dispatches, speaker announcements, and every\narm and disarm until the alarm closed.\n\nEach entry has a one-line `description`. `actor_type` and `actor_id` say who\nacted, where known, and `device_id` names the device involved, where there is\none. Call recordings and transcripts are not included.\n\nThe response is not paginated. `truncated` is true when the alarm has more\nhistory than one response holds; the newest entries are then missing.",
+                "operationId": "getProtectAlarmTimelineViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "alarm_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AlarmTimelineResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "Get Alarm Timeline",
+                "tags": [
+                    "Alarms"
+                ]
+            }
+        },
         "/v2/alarms/arm_disarm_events": {
             "get": {
                 "description": "Returns every time a partition was armed or disarmed in a time window, newest\nfirst, with who did it and how: the user, keycode, schedule or API key, the\ncredential presented, and the keypad or door used.\n\n`start_time` and `end_time` are required. Filter to one site with `site_id`;\n`site_timezone` on each event gives the site's local time.\n\nResults are paginated. Use the `cursor` from the response to fetch the next page.",
@@ -37589,6 +38003,74 @@
                 "summary": "Check Out a Guest Visit",
                 "tags": [
                     "Visits"
+                ]
+            }
+        },
+        "/v2/speakers/announcements": {
+            "post": {
+                "description": "Speaks the given text out loud on every speaker in the given speaker spaces. The text is\nconverted to speech in the chosen voice before it plays. Every space must be in the\norganization; otherwise nothing is played.",
+                "operationId": "postSpeakersAnnouncementViewV2",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SpeakersAnnouncementRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "summary": "Make Announcement",
+                "tags": [
+                    "Announcements"
                 ]
             }
         },
