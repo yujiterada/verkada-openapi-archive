@@ -1161,6 +1161,66 @@
                 "title": "AlarmResponseLevel",
                 "type": "string"
             },
+            "AlarmShareRequestV2": {
+                "description": "Request body for sharing an alarm.",
+                "properties": {
+                    "emails": {
+                        "description": "The email addresses to send the link to. At most 10 recipients across `emails` and `phone_numbers`.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "maxItems": 10,
+                        "title": "Emails",
+                        "type": "array"
+                    },
+                    "phone_numbers": {
+                        "description": "The phone numbers to text the link to, in E.164 format (e.g. +14155550123). At most 10 recipients across `emails` and `phone_numbers`.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "maxItems": 10,
+                        "title": "Phone Numbers",
+                        "type": "array"
+                    }
+                },
+                "title": "AlarmShareRequestV2",
+                "type": "object"
+            },
+            "AlarmShareResponseV2": {
+                "additionalProperties": false,
+                "description": "The recipients an alarm's link is being sent to.",
+                "properties": {
+                    "alarm_id": {
+                        "description": "The unique identifier of the shared alarm.",
+                        "format": "uuid",
+                        "title": "Alarm Id",
+                        "type": "string"
+                    },
+                    "emails": {
+                        "description": "The email addresses the link is being sent to.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "title": "Emails",
+                        "type": "array"
+                    },
+                    "phone_numbers": {
+                        "description": "The phone numbers the link is being texted to.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "title": "Phone Numbers",
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "alarm_id",
+                    "emails",
+                    "phone_numbers"
+                ],
+                "title": "AlarmShareResponseV2",
+                "type": "object"
+            },
             "AlarmStatus": {
                 "description": "Whether an alarm is still open.",
                 "enum": [
@@ -31812,6 +31872,78 @@
                     }
                 },
                 "summary": "Resolve Alarm",
+                "tags": [
+                    "Alarms"
+                ]
+            }
+        },
+        "/v2/alarms/alarms/{alarm_id}/share": {
+            "post": {
+                "description": "Emails or texts a link to an alarm to people who do not need a Verkada account,\nsuch as first responders. The message names your organization as the sender.\n\nList the recipients in `emails` and `phone_numbers`, with 1 to 10 across both.\nPhone numbers must be in E.164 format (e.g. +14155550123).\n\nAnyone who has the link can view the alarm until the link expires, up to 7 days\nafter it is sent. This API cannot revoke a link once it is sent.\n\nA successful response means the messages are being sent, not that they were\ndelivered. Every request sends the link again, so retrying after an error can\nsend a recipient a second message.\n\nThe share is recorded in the audit log with the recipients and the API key.",
+                "operationId": "postProtectAlarmShareViewV2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "alarm_id",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AlarmShareRequestV2"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AlarmShareResponseV2"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "Share Alarm",
                 "tags": [
                     "Alarms"
                 ]
