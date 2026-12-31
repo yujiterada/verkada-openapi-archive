@@ -26610,7 +26610,7 @@
         },
         "/v2/access/access_groups": {
             "get": {
-                "description": "Retrieves the access groups defined in the organization. Pagination uses an opaque\ncursor returned in the response. Iterate while a cursor is present.",
+                "description": "Retrieves the access groups defined in the organization. Pagination uses an opaque\ncursor returned in the response. Iterate while a cursor is present.\n\nA request authenticated with a user token returns only the access groups that the\ntoken's user may list, and returns 403 when that user has no permission to list\naccess groups.",
                 "operationId": "getAccessGroupsListViewV2",
                 "parameters": [
                     {
@@ -26658,6 +26658,56 @@
                             }
                         },
                         "description": "Bad Request"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    },
+                    "504": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponseV2"
+                                }
+                            }
+                        },
+                        "description": "Gateway Timeout"
                     }
                 },
                 "summary": "List Access Groups",
